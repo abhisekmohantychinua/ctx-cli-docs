@@ -107,7 +107,7 @@ Search task history using filters, sorting, and pagination.
 
 ### [ctx log](./ctx/log/)
 
-Manage project logs. When used without a subcommand, it adds a new log.
+Manage project logs through its subcommands.
 
 ### [ctx log add](./ctx/log/add/)
 
