@@ -28,7 +28,7 @@ Record a note in the project log.
 
 Adds a log tagged as `NOTE` and assigns it a generated identifier.
 
-It is a shortcut for [`ctx log add`](../log/add/) with `--tag=NOTE`. The note is provided directly as an argument instead of through `--note`.
+It is a shortcut for [`ctx log add`](../log/add/) with the `NOTE` tag. The note is provided directly as the command argument.
 
 ## When to use it
 

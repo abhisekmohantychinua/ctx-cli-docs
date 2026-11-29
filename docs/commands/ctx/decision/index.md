@@ -55,10 +55,10 @@ Displays the available decision operations.
 ### Create a decision
 
 ```bash
-ctx decision create
+ctx decision create "Use PostgreSQL for the application database"
 ```
 
-Starts the decision creation operation.
+Creates a decision with the specified topic.
 
 ### Search decisions
 

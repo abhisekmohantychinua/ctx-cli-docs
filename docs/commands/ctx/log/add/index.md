@@ -9,12 +9,17 @@ Add a new log.
 
 ## Add (`a`)
 
+### Arguments
+
+| argument | required | description |
+| --- | --- | --- |
+| tag | no | Log tag. Captured from the first argument when two arguments are provided. Defaults to `NOTE` when one argument is provided. |
+| note | yes | Note describing the log. Captured from the only argument when one argument is provided, or from the second argument when two are provided. |
+
 ### Options
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --tag | -k | | Log tag. Defaults to `NOTE`. |
-| --note | -n | Yes | Notes describing the log. |
 | --session | -S | | Session reference identifier. |
 | --task | -T | | Task reference identifier. |
 | --help | -h | | Show this help message and exit. |
@@ -38,9 +43,15 @@ For a quicker entry, use the matching shortcut: [`ctx note`](../../note/), [`ctx
 
 ## How it works
 
-The log note is required and can be provided with `--note=<note>`.
+The log note is required. The positional arguments determine whether a tag is also supplied:
 
-The tag describes the type of log. When no tag is provided, `NOTE` is used.
+- With one argument, the argument is the note and the tag defaults to `NOTE`.
+- With two arguments, the first argument is the tag and the second is the note.
+- With no arguments, the command reports an error because the note is required.
+
+The tag must be one of `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`.
+
+Quote the note when it contains spaces.
 
 A log can be associated with either a session or a task using `--session` or `--task`.
 
@@ -53,7 +64,7 @@ The command generates a unique identifier for the new log and records the curren
 ### Add a log
 
 ```bash
-ctx log add --note="Stripe timeout occurs after 10 seconds."
+ctx log add "Stripe timeout occurs after 10 seconds."
 ```
 
 Adds a log using the default `NOTE` tag.
@@ -61,7 +72,7 @@ Adds a log using the default `NOTE` tag.
 ### Add an issue log
 
 ```bash
-ctx log add --tag=ISSUE --note="Payment API returns an invalid response."
+ctx log add ISSUE "Payment API returns an invalid response."
 ```
 
 Adds a log tagged as an issue.
@@ -69,7 +80,7 @@ Adds a log tagged as an issue.
 ### Attach a log to the active session
 
 ```bash
-ctx log add --note="Started testing payment retries." --session
+ctx log add "Started testing payment retries." --session
 ```
 
 Adds the log and associates it with the active session.
@@ -77,7 +88,7 @@ Adds the log and associates it with the active session.
 ### Attach a log to a specific task
 
 ```bash
-ctx log add --tag=ATTEMPT --note="Testing exponential backoff." --task=T14
+ctx log add ATTEMPT "Testing exponential backoff." --task=T14
 ```
 
 Adds the log and associates it with task `T14`.
@@ -85,7 +96,7 @@ Adds the log and associates it with task `T14`.
 ### Use the `a` alias
 
 ```bash
-ctx log a --note="Payment retry test started."
+ctx log a "Payment retry test started."
 ```
 
 Adds a new log using the command alias.

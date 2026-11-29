@@ -71,12 +71,12 @@ An ended session is not deleted.
 
 Session notes describe what a period of work was about. They are optional and can be recorded when the session starts or when it ends.
 
-- `ctx session start --notes="..."` records notes with the new session.
-- `ctx session end --notes="..."` records notes on the active session before ending it.
-- If the session already has notes, providing `--notes` when ending it overwrites them.
-- If `--notes` is omitted when ending a session, the existing notes are left unchanged.
+- `ctx session start "..."` records notes with the new session.
+- `ctx session end "..."` records notes on the active session before ending it.
+- If the session already has notes, providing the notes argument when ending it overwrites them.
+- If the notes argument is omitted when ending a session, the existing notes are left unchanged.
 
-Notes can also be entered interactively by providing `--notes` without a value. CTX prompts for the text instead of reading it from the command line, so long or multi-word notes do not need shell quoting.
+Notes are provided as the command argument, so quote them when they contain spaces.
 
 Notes belong to the session itself. Events that occur during the session belong in logs, not in the session notes.
 

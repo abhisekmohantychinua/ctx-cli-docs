@@ -28,7 +28,7 @@ Record an issue in the project log.
 
 Adds a log tagged as `ISSUE` and assigns it a generated identifier.
 
-It is a shortcut for [`ctx log add`](../log/add/) with `--tag=ISSUE`. The note is provided directly as an argument instead of through `--note`.
+It is a shortcut for [`ctx log add`](../log/add/) with the `ISSUE` tag. The note is provided directly as the command argument.
 
 ## When to use it
 

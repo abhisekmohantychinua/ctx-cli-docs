@@ -28,7 +28,7 @@ Record an idea in the project log.
 
 Adds a log tagged as `IDEA` and assigns it a generated identifier.
 
-It is a shortcut for [`ctx log add`](../log/add/) with `--tag=IDEA`. The note is provided directly as an argument instead of through `--note`.
+It is a shortcut for [`ctx log add`](../log/add/) with the `IDEA` tag. The note is provided directly as the command argument.
 
 ## When to use it
 

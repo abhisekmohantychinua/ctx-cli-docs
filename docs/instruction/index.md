@@ -55,11 +55,11 @@ Treat CTX as useful shared project memory, not a work diary. Read it before repe
 Record a log after a meaningful discovery, failed or validated approach, important issue, or milestone. Keep it short, specific, and understandable outside the current moment. Do not log every command, file edit, or routine progress update.
 
 ```bash
-ctx log add --tag=ISSUE --note="OAuth callback returns 401 when state is missing." --task
-ctx log add --tag=ATTEMPT --note="Middleware validation did not resolve the production callback failure." --task=T12
+ctx log add ISSUE "OAuth callback returns 401 when state is missing." --task
+ctx log add ATTEMPT "Middleware validation did not resolve the production callback failure." --task=T12
 ```
 
-For quick entries, use the matching shortcuts. They behave like `ctx log add` with the tag already set, and take the note as an argument:
+For quick entries, use the matching shortcuts. They behave like `ctx log add` with the tag supplied for you, and take the note as an argument:
 
 ```bash
 ctx note "Payment provider sandbox is reachable again." --task
@@ -71,8 +71,7 @@ ctx idea "Cache the provider token between retries." --task
 Record a decision only when it establishes direction, resolves a material trade-off, or captures reasoning likely to matter later. Include the reasoning when it is known; a title alone is less useful. Use tags sparingly for durable categorization.
 
 ```bash
-ctx decision create \
-  --topic="Keep server-side OAuth state validation" \
+ctx decision create "Keep server-side OAuth state validation" \
   --reasoning="It prevents invalid callbacks and keeps provider secrets out of the client." \
   --tags=security,authentication \
   --task
@@ -87,8 +86,8 @@ When managing task state, prefer the lifecycle commands: `ctx task start`, `ctx 
 For a user-authorized working session:
 
 ```bash
-ctx start --notes="Investigating payment retry failures."
-ctx task create --task="Investigate payment retry failures"
+ctx start "Investigating payment retry failures."
+ctx task create "Investigate payment retry failures"
 # Use the identifier returned by `ctx task create`.
 ctx task start <task-id>
 # Work; record only meaningful logs and decisions.
@@ -104,7 +103,7 @@ For a blocked task, state the blocker and preserve the useful context:
 
 ```bash
 ctx task block T12 --reason="Waiting for payment-provider sandbox access."
-ctx log add --tag=ISSUE --note="Sandbox access is required to reproduce the timeout." --task=T12
+ctx log add ISSUE "Sandbox access is required to reproduce the timeout." --task=T12
 ```
 
 ## Output and failures

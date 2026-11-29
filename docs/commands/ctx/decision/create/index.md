@@ -9,11 +9,16 @@ Create a new decision record.
 
 ## Create (`c`)
 
+### Arguments
+
+| argument | required | description |
+| --- | --- | --- |
+| topic | yes | Topic of the decision. |
+
 ### Options
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --topic | -t | Yes | Topic of the decision. |
 | --reasoning | -r | | Reasoning behind the decision. |
 | --tags | -k | | Tags for the decision. |
 | --session | -S | | Session reference identifier. |
@@ -35,7 +40,7 @@ Record decisions that will matter when you revisit the work, explain why an appr
 
 ## How it works
 
-The topic is required and is provided with `--topic`.
+The topic is required and is provided as the command argument. Quote the topic when it contains spaces.
 
 Reasoning is optional and can be provided directly with `--reasoning=<reasoning>` or entered interactively with `--reasoning`.
 
@@ -52,7 +57,7 @@ The decision receives a generated identifier using the `D` prefix and records th
 ### Create a decision
 
 ```bash
-ctx decision create --topic="Use PostgreSQL for the application database"
+ctx decision create "Use PostgreSQL for the application database"
 ```
 
 Creates a decision with the specified topic.
@@ -60,7 +65,7 @@ Creates a decision with the specified topic.
 ### Create a decision with reasoning
 
 ```bash
-ctx decision create --topic="Use PostgreSQL for the application database" --reasoning="PostgreSQL provides strong relational integrity and transaction support."
+ctx decision create "Use PostgreSQL for the application database" --reasoning="PostgreSQL provides strong relational integrity and transaction support."
 ```
 
 Creates a decision with the chosen topic and its reasoning.
@@ -68,7 +73,7 @@ Creates a decision with the chosen topic and its reasoning.
 ### Enter the reasoning interactively
 
 ```bash
-ctx decision create --topic="Use PostgreSQL for the application database" --reasoning
+ctx decision create "Use PostgreSQL for the application database" --reasoning
 ```
 
 Prompts for the decision reasoning before creating the record.
@@ -76,7 +81,7 @@ Prompts for the decision reasoning before creating the record.
 ### Add tags
 
 ```bash
-ctx decision create --topic="Use PostgreSQL for the application database" --tags=database,architecture,backend
+ctx decision create "Use PostgreSQL for the application database" --tags=database,architecture,backend
 ```
 
 Creates the decision with the specified tags.
@@ -84,7 +89,7 @@ Creates the decision with the specified tags.
 ### Reference the active session
 
 ```bash
-ctx decision create --topic="Use PostgreSQL for the application database" --session
+ctx decision create "Use PostgreSQL for the application database" --session
 ```
 
 Creates the decision and associates it with the active session.
@@ -92,7 +97,7 @@ Creates the decision and associates it with the active session.
 ### Reference a task
 
 ```bash
-ctx decision create --topic="Use PostgreSQL for the application database" --task=T5
+ctx decision create "Use PostgreSQL for the application database" --task=T5
 ```
 
 Creates the decision and associates it with task `T5`.

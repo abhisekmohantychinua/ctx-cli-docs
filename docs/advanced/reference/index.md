@@ -204,7 +204,7 @@ Provide the identifier when you want to reference a specific session or task.
 For example:
 
 ```bash
-ctx log add --note "Investigated webhook processing." --task T5
+ctx log add "Investigated webhook processing." --task T5
 ```
 
 creates a log associated with task `T5`.
@@ -212,7 +212,7 @@ creates a log associated with task `T5`.
 A decision can be associated in the same way:
 
 ```bash
-ctx dec create --topic "Use the provider's asynchronous webhook flow." --session S2
+ctx dec create "Use the provider's asynchronous webhook flow." --session S2
 ```
 
 CTX validates the supplied identifier before attaching the reference.
@@ -226,7 +226,7 @@ You can omit the identifier when the record should belong to the currently activ
 For example:
 
 ```bash
-ctx log add --note "Investigated webhook processing." --task
+ctx log add "Investigated webhook processing." --task
 ```
 
 associates the new log with the active task.
@@ -234,7 +234,7 @@ associates the new log with the active task.
 Similarly:
 
 ```bash
-ctx dec create --topic "Use the provider's asynchronous webhook flow." --session
+ctx dec create "Use the provider's asynchronous webhook flow." --session
 ```
 
 associates the decision with the active session.
@@ -248,7 +248,7 @@ When neither `--session` nor `--task` is provided, the record remains unreferenc
 For example:
 
 ```bash
-ctx log add --note "Investigated webhook processing."
+ctx log add "Investigated webhook processing."
 ```
 
 creates a standalone log.

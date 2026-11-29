@@ -86,9 +86,8 @@ ctx init
 Record important initial assumptions or project constraints as short logs. For example:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="The first delivery must support existing users without changing the current API contract."
+ctx log add NOTE \
+  "The first delivery must support existing users without changing the current API contract."
 ```
 
 The result of this stage should be a clear project goal and an initial understanding of the major areas of work.
@@ -129,10 +128,10 @@ For each requirement, clarify:
 Create parent tasks for meaningful requirements and child tasks for their deliverables:
 
 ```bash
-ctx task create --task="Implement account management"
-ctx task create --task="Add account persistence" --parent=<parent-task-id>
-ctx task create --task="Add account API" --parent=<parent-task-id>
-ctx task create --task="Add account validation" --parent=<parent-task-id>
+ctx task create "Implement account management"
+ctx task create "Add account persistence" <parent-task-id>
+ctx task create "Add account API" <parent-task-id>
+ctx task create "Add account validation" <parent-task-id>
 ```
 
 Do not force every future detail into the hierarchy. Requirements that are not yet understood can remain broad until their delivery section approaches.
@@ -161,8 +160,7 @@ Not every requirement needs a separate design phase. Simple work can follow an e
 Record decisions when they establish a direction or resolve a material trade-off:
 
 ```bash
-ctx decision create \
-  --topic="Keep validation in the service layer" \
+ctx decision create "Keep validation in the service layer" \
   --reasoning="This preserves the existing architecture and keeps validation consistent across API consumers."
 ```
 
@@ -215,8 +213,8 @@ ctx task query -x equals:PENDING
 Create additional tasks when the section reveals missing work:
 
 ```bash
-ctx task create --task="Prepare integration test environment"
-ctx task create --task="Document the new configuration"
+ctx task create "Prepare integration test environment"
+ctx task create "Document the new configuration"
 ```
 
 A task that depends on unfinished work should remain waiting. Do not start it merely to make the task list appear active.
@@ -251,7 +249,7 @@ ctx status
 Start a session for the work:
 
 ```bash
-ctx start --notes="Implementing persistence changes for the account capability."
+ctx start "Implementing persistence changes for the account capability."
 ```
 
 Start the selected task:
@@ -263,9 +261,8 @@ ctx task start <task-id>
 During the work, record only meaningful discoveries, issues, attempts, and milestones:
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="The existing repository requires a migration before the new field can be persisted." \
+ctx log add ISSUE \
+  "The existing repository requires a migration before the new field can be persisted." \
   --task=<task-id>
 ```
 
@@ -310,9 +307,8 @@ ctx task block <task-id> \
 Record the relevant issue:
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="The API contract is required before the client integration can continue." \
+ctx log add ISSUE \
+  "The API contract is required before the client integration can continue." \
   --task=<task-id>
 ```
 
@@ -365,15 +361,14 @@ For example:
 Create a follow-up task when the issue needs separate work:
 
 ```bash
-ctx task create --task="Resolve account API and UI contract mismatch"
+ctx task create "Resolve account API and UI contract mismatch"
 ```
 
 Record the discovery:
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="Integration exposed a mismatch between the API response and the UI model."
+ctx log add ISSUE \
+  "Integration exposed a mismatch between the API response and the UI model."
 ```
 
 If the issue changes the technical direction, record a decision before continuing.
@@ -407,9 +402,8 @@ Testing or user feedback may reveal a new bug. Classify it before creating more 
 A feature may also be rejected after implementation begins. In that case, mark the work as rejected or deferred and preserve the reason:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="The export option was rejected after review because it does not support the current user workflow."
+ctx log add NOTE \
+  "The export option was rejected after review because it does not support the current user workflow."
 ```
 
 Do not treat rejected work as unfinished implementation. It is a project decision.
@@ -480,7 +474,7 @@ Review the remaining requirements and:
 ```bash
 ctx status
 ctx task tree
-ctx start --notes="Starting the next project section."
+ctx start "Starting the next project section."
 ```
 
 Do not simply continue with the next task in a flat list. A new section should have its own objective, scope, dependencies, and completion conditions.
@@ -507,9 +501,8 @@ Review:
 Record the final state in CTX:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="The project scope is complete. Remaining improvements are recorded as deferred follow-up work."
+ctx log add NOTE \
+  "The project scope is complete. Remaining improvements are recorded as deferred follow-up work."
 ```
 
 End the final session:

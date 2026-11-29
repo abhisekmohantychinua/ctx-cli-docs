@@ -9,12 +9,17 @@ Manage project logs.
 
 ## Log (`l`)
 
+### Arguments
+
+| argument | required | description |
+| --- | --- | --- |
+| tag | no | Log tag. Captured from the first argument when two arguments are provided. Defaults to `NOTE` when one argument is provided. |
+| note | yes | Note describing the log. Captured from the only argument when one argument is provided, or from the second argument when two are provided. |
+
 ### Options
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --tag | -k | | Log tag. Defaults to `NOTE`. |
-| --note | -n | | Notes describing the log. |
 | --session | -S | | Session reference identifier. |
 | --task | -T | | Task reference identifier. |
 | --help | -h | | Show this help message and exit. |
@@ -32,7 +37,7 @@ Manage project logs.
 
 The `log` command manages project logs.
 
-When used without a subcommand, it adds a new log using the values provided through the command options.
+When used without a subcommand, it adds a new log using the positional arguments and options.
 
 A log records a small piece of information about the work, such as an observation, an idea, an issue, or an attempt. A log can optionally be associated with a session or task.
 
@@ -48,9 +53,15 @@ For a quicker entry, use [`ctx note`](../note/), [`ctx attempt`](../attempt/), [
 
 Without a subcommand, the command behaves as the log creation operation.
 
-The log tag describes the type of information being recorded. When no tag is provided, `NOTE` is used.
+The positional arguments determine whether a tag is also supplied:
 
-The log note can be provided with `--note`.
+- With one argument, the argument is the note and the tag defaults to `NOTE`.
+- With two arguments, the first argument is the tag and the second is the note.
+- With no arguments, the command reports an error because the note is required.
+
+The tag must be one of `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`.
+
+Quote the note when it contains spaces.
 
 A log can optionally be associated with a session or task using `--session` or `--task`.
 
@@ -63,7 +74,7 @@ The command returns control to the same log management operations available thro
 ### Add a log
 
 ```bash
-ctx log --note="Stripe timeout occurs after 10 seconds."
+ctx log "Stripe timeout occurs after 10 seconds."
 ```
 
 Adds a log using the default `NOTE` tag.
@@ -71,7 +82,7 @@ Adds a log using the default `NOTE` tag.
 ### Add an issue log
 
 ```bash
-ctx log --tag=ISSUE --note="Payment API returns an invalid response."
+ctx log ISSUE "Payment API returns an invalid response."
 ```
 
 Adds an issue log with the specified note.
@@ -79,7 +90,7 @@ Adds an issue log with the specified note.
 ### Add a log for the current session
 
 ```bash
-ctx log --note="Started testing payment retries." --session
+ctx log "Started testing payment retries." --session
 ```
 
 Adds the log and associates it with the active session.
@@ -87,7 +98,7 @@ Adds the log and associates it with the active session.
 ### Add a log for a specific task
 
 ```bash
-ctx log --tag=ATTEMPT --note="Testing exponential backoff." --task=T14
+ctx log ATTEMPT "Testing exponential backoff." --task=T14
 ```
 
 Adds the log and associates it with task `T14`.
@@ -98,4 +109,4 @@ Adds the log and associates it with task `T14`.
 ctx log --help
 ```
 
-Displays the available log operations and log creation options.
+Displays the available log operations and log creation arguments.

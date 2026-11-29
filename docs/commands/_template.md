@@ -124,8 +124,8 @@ e.g.
 ### Create a task
 
 ```bash
-ctx task create -t "Review frontend documentation"
+ctx task create "Review frontend documentation"
 ```
 
-Creates a task with specified topic. 
+Creates a task with the specified name. 
 -->

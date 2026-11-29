@@ -57,7 +57,7 @@ The instruction file teaches the AI agent how to work with CTX. It does not cont
 Start a session before beginning a new period of development.
 
 ```bash
-ctx start --notes="Implement the first version of the authentication flow."
+ctx start "Implement the first version of the authentication flow."
 ```
 
 The session records when the work started and provides a working period for the tasks, logs, and decisions created during the session.
@@ -67,8 +67,7 @@ The session records when the work started and provides a working period for the 
 Create a task for the specific work you want the AI agent to perform.
 
 ```bash
-ctx task create \
-  --task="Implement token validation" \
+ctx task create "Implement token validation" \
   --description="Validate token expiry and reject invalid tokens."
 ```
 
@@ -120,9 +119,8 @@ The instruction file provides the general rules for working with CTX. The active
 Record what you asked the AI agent to do.
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Asked AI to implement token validation and add tests for expired tokens." \
+ctx log add ATTEMPT \
+  "Asked AI to implement token validation and add tests for expired tokens." \
   --task
 ```
 
@@ -153,27 +151,24 @@ ctx logs --count=20
 If the implementation works as expected, record the result:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Token validation is implemented and the tests pass." \
+ctx log add NOTE \
+  "Token validation is implemented and the tests pass." \
   --task
 ```
 
 If something is wrong, record the issue instead of silently losing the information.
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="Token validation does not handle expired tokens correctly." \
+ctx log add ISSUE \
+  "Token validation does not handle expired tokens correctly." \
   --task
 ```
 
 If another approach was tried, record that attempt as well:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Changed validation order after reviewing the failing expiry test." \
+ctx log add ATTEMPT \
+  "Changed validation order after reviewing the failing expiry test." \
   --task
 ```
 
@@ -182,8 +177,7 @@ ctx log add \
 AI-assisted development often involves small technical decisions. Record the ones that may affect future work.
 
 ```bash
-ctx decision create \
-  --topic="Token validation strategy" \
+ctx decision create "Token validation strategy" \
   --reasoning="Validate token expiry before checking request permissions." \
   --tags=authentication \
   --task
@@ -196,9 +190,8 @@ The decision preserves both the chosen approach and the reasoning behind it. Thi
 When an AI session ends before the task is complete, leave a short record of the current state and the next action.
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Token validation is complete. Integration tests are the next step." \
+ctx log add NOTE \
+  "Token validation is complete. Integration tests are the next step." \
   --task
 ```
 
@@ -211,7 +204,7 @@ ctx session end
 When you return, start a new session and review the project context before asking AI to continue.
 
 ```bash
-ctx start --notes="Resume authentication work after interruption."
+ctx start "Resume authentication work after interruption."
 ```
 
 ```bash
@@ -268,9 +261,8 @@ CTX changes the task status to completed and records its completion time.
 Record a final note when it helps explain the result:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Completed token validation and verified the related tests." \
+ctx log add NOTE \
+  "Completed token validation and verified the related tests." \
   --task
 ```
 

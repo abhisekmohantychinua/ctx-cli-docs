@@ -76,9 +76,16 @@ A tag does not change the content of the log. It simply provides additional cont
 
 ## Recording Logs
 
-Logs are recorded with `ctx log add`, which takes the note with `--note` and the tag with `--tag`. When no tag is provided, `NOTE` is used.
+Logs are recorded with `ctx log add`, which takes the note as a positional argument. A tag can be supplied as the first argument when a note follows it. When no tag is provided, `NOTE` is used.
 
-CTX also provides a shortcut command for each tag. Each shortcut takes the note directly as an argument and sets the matching tag, so you do not need to type `--tag` and `--note` for everyday entries:
+```bash
+ctx log add "OAuth provider returns 401 when the callback state is missing."
+ctx log add ISSUE "OAuth provider returns 401 when the callback state is missing."
+```
+
+With one argument, the argument is the note. With two arguments, the first is the tag and the second is the note.
+
+CTX also provides a shortcut command for each tag. Each shortcut takes the note directly as an argument and sets the matching tag, so you do not need to supply the tag for everyday entries:
 
 | Command | Tag |
 | --- | --- |
@@ -93,7 +100,7 @@ For example:
 ctx issue "OAuth provider returns 401 when the callback state is missing." --task
 ```
 
-This is equivalent to `ctx log add --tag=ISSUE --note="OAuth provider returns 401 when the callback state is missing." --task`, but shorter to type. The shortcuts accept the same `--session` and `--task` references as `ctx log add`.
+This is equivalent to `ctx log add ISSUE "OAuth provider returns 401 when the callback state is missing." --task`, but shorter to type. The shortcuts accept the same `--session` and `--task` references as `ctx log add`.
 
 ## Log References
 

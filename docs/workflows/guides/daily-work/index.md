@@ -49,7 +49,7 @@ ctx task start <task-id>
 When the next piece of work is small and no task is in progress, `ctx task add` creates it and starts it in one step.
 
 ```bash
-ctx task add --task="Fix the authentication redirect"
+ctx task add "Fix the authentication redirect"
 ```
 
 ## Record progress during work
@@ -57,13 +57,13 @@ ctx task add --task="Fix the authentication redirect"
 Record useful observations, failed attempts, issues, or decisions while working. This preserves information that may be needed later or by another person or AI agent.
 
 ```bash
-ctx log add --note="Investigated the authentication failure"
+ctx log add "Investigated the authentication failure"
 ```
 
 Use a more specific log tag when appropriate:
 
 ```bash
-ctx log add --tag=ISSUE --note="Authentication fails when the token expires"
+ctx log add ISSUE "Authentication fails when the token expires"
 ```
 
 For quick entries, use the tag shortcuts: `ctx note "..."`, `ctx attempt "..."`, `ctx issue "..."`, or `ctx idea "..."`.

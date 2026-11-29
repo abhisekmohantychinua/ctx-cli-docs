@@ -13,6 +13,7 @@ Create a new project task.
 
 | argument | required | description |
 | --- | --- | --- |
+| task | yes | Task name. |
 | parent-id | no | Parent task identifier. If not provided, the task is created at the root level. |
 
 ### Options
@@ -20,7 +21,6 @@ Create a new project task.
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
 | --description | -d | | Description for this task. |
-| --task | -t | Yes | Task name. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
 
@@ -40,11 +40,11 @@ If you want to create the task and start it in one step, use [`ctx task add`](..
 
 ## How it works
 
-The task name is required and can be provided directly with `--task=<task>` or entered interactively with `--task`.
+The task name is required and is provided as the first argument. Quote the name when it contains spaces.
+
+The optional parent identifier is provided as the second argument. When it is present, CTX verifies that the parent task exists before creating the new task.
 
 The description is optional and can be provided directly with `--description=<description>` or entered interactively with `--description`.
-
-If a parent identifier is provided, CTX verifies that the parent task exists before creating the new task.
 
 A task can be nested up to three subtask levels. Creating a task below the maximum supported depth is rejected.
 
@@ -57,7 +57,7 @@ Every newly created task starts with `PENDING` status and an empty list of subta
 ### Create a root task
 
 ```bash
-ctx task create --task="Implement payment retry"
+ctx task create "Implement payment retry"
 ```
 
 Creates a new task at the root level.
@@ -65,7 +65,7 @@ Creates a new task at the root level.
 ### Create a task with a description
 
 ```bash
-ctx task create --task="Implement payment retry" --description="Add retry handling for failed payment requests."
+ctx task create "Implement payment retry" --description="Add retry handling for failed payment requests."
 ```
 
 Creates a root task with the specified description.
@@ -73,23 +73,15 @@ Creates a root task with the specified description.
 ### Create a subtask
 
 ```bash
-ctx task create T2 --task="Define service layer for business logic"
+ctx task create "Define service layer for business logic" T2
 ```
 
 Creates the new task as a subtask of `T2`.
 
-### Enter the task interactively
+### Enter the description interactively
 
 ```bash
-ctx task create --task
+ctx task create "Implement payment retry" --description
 ```
 
-Prompts for the task name before creating it.
-
-### Enter the task and description interactively
-
-```bash
-ctx task create --task --description
-```
-
-Prompts for both the task name and its description before creating it.
+Prompts for the task description before creating the task.

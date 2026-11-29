@@ -36,15 +36,15 @@ Break the feature into smaller tasks and add them to CTX. If existing practices,
 For example:
 
 ```bash
-ctx task create --task "Add file locking"
-ctx task create --task "Handle lock acquisition failure"
-ctx task create --task "Add tests for concurrent access"
+ctx task create "Add file locking"
+ctx task create "Handle lock acquisition failure"
+ctx task create "Add tests for concurrent access"
 ```
 
 You can record an important practice or constraint as a decision:
 
 ```bash
-ctx dec create
+ctx dec create "Fail explicitly when a lock cannot be acquired"
 ```
 
 The goal is not to document every thought. Preserve the decisions that explain how the feature should be approached.
@@ -70,7 +70,7 @@ At the end of this stage, you should know what the first task is and what a succ
 Start a session and choose the next task.
 
 ```bash
-ctx start --notes "Implement file locking"
+ctx start "Implement file locking"
 ```
 
 Start with the first task and work through it using the project's existing tools, structure, and practices.
@@ -85,7 +85,7 @@ While implementing, use CTX to preserve useful information:
 For example, if you attempt to use an operating-system file lock and discover that the first approach does not work reliably, preserve that information:
 
 ```bash
-ctx log add --note "Attempted OS-level file locking; behavior differs across platforms."
+ctx log add "Attempted OS-level file locking; behavior differs across platforms."
 ```
 
 A log should capture information that may help you or someone else continue the work. It does not need to describe every command or action.
@@ -122,7 +122,7 @@ For example:
 
 ```bash
 ctx task update <task-id> \
-    --note "Include platform-specific lock handling"
+    --description "Include platform-specific lock handling"
 ```
 
 ```bash

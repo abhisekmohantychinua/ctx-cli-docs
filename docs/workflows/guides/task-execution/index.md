@@ -13,7 +13,7 @@ worked on, and preserve the state of unfinished or blocked work.
 Create a task when a piece of work needs to be tracked independently.
 
 ```bash
-ctx task create --task="Implement authentication"
+ctx task create "Implement authentication"
 ```
 
 CTX creates the task with a pending status and returns its task ID. Use the task ID to manage the task as work progresses.
@@ -33,7 +33,7 @@ The task becomes active and represents the work currently being performed.
 When a task is small and you want to begin right away, use `ctx task add`. It creates the task and starts it in one step.
 
 ```bash
-ctx task add --task="Fix the login redirect"
+ctx task add "Fix the login redirect"
 ```
 
 It accepts the same name, description, and optional parent as `ctx task create`, but it only works when no task is in progress. The new task is created and marked as `IN_PROGRESS` immediately.
@@ -57,7 +57,7 @@ ctx task start <TASK-ID>
 Create a sub-task when a larger task needs to be divided into smaller pieces of work.
 
 ```bash
-ctx task create --task="Implement token validation" <PARENT-TASK-ID>
+ctx task create "Implement token validation" <PARENT-TASK-ID>
 ```
 
 The new task is linked to the parent task and can be managed independently.
@@ -67,13 +67,13 @@ The new task is linked to the parent task and can be managed independently.
 Record useful information while working on a task, such as an observation, failed attempt, issue, or decision.
 
 ```bash
-ctx log add --note="The token validation fails for expired tokens"
+ctx log add "The token validation fails for expired tokens"
 ```
 
 Use a specific tag when the type of information matters.
 
 ```bash
-ctx log add --tag=ISSUE --note="The token validation fails for expired tokens"
+ctx log add ISSUE "The token validation fails for expired tokens"
 ```
 
 The tag shortcuts are shorter for everyday entries. They set the tag for you and take the note as an argument.

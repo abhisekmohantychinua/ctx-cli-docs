@@ -85,8 +85,7 @@ Not every item should become immediate work. Each change should be understood we
 Record important decisions and dependencies in CTX:
 
 ```bash
-ctx decision create \
-  --topic="Prioritize authentication hardening before reporting features" \
+ctx decision create "Prioritize authentication hardening before reporting features" \
   --reasoning="The current authentication flow creates higher security and operational risk." \
   --tags=SECURITY
 ```
@@ -94,9 +93,8 @@ ctx decision create \
 Record issues that affect future prioritization:
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="Reporting work depends on the authentication changes."
+ctx log add ISSUE \
+  "Reporting work depends on the authentication changes."
 ```
 
 CTX does not replace an issue tracker or product backlog. It preserves the reasoning behind the current priorities and the relationship between planned work and the wider product context.
@@ -149,8 +147,7 @@ Each workstream should have a clear outcome. It should also be possible to under
 Create tasks with enough context for another session or developer to continue:
 
 ```bash
-ctx task create \
-  --task="Implement authentication token rotation" \
+ctx task create "Implement authentication token rotation" \
   --description="Add token rotation, update validation, and cover expiry and reuse cases."
 ```
 
@@ -178,15 +175,14 @@ During execution:
 Use a session to preserve working context across interruptions:
 
 ```bash
-ctx start --notes="Implementing authentication token rotation for the next release."
+ctx start "Implementing authentication token rotation for the next release."
 ```
 
 Record meaningful attempts or discoveries:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="The first rotation approach failed because refresh tokens were not invalidated consistently." \
+ctx log add ATTEMPT \
+  "The first rotation approach failed because refresh tokens were not invalidated consistently." \
   --task
 ```
 
@@ -225,16 +221,14 @@ The result of validation should be evidence, not simply a statement that the wor
 Record important findings:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Token rotation passed expiry, reuse, and concurrent-request tests."
+ctx log add NOTE \
+  "Token rotation passed expiry, reuse, and concurrent-request tests."
 ```
 
 If validation exposes a new problem, create or update follow-up work instead of silently expanding the current task:
 
 ```bash
-ctx task create \
-  --task="Handle concurrent refresh requests safely" \
+ctx task create "Handle concurrent refresh requests safely" \
   --description="Follow-up discovered during token rotation validation."
 ```
 
@@ -261,8 +255,7 @@ If the answer is no, return to execution or create follow-up work.
 If the answer is yes, record the release decision:
 
 ```bash
-ctx decision create \
-  --topic="Approve authentication release" \
+ctx decision create "Approve authentication release" \
   --reasoning="Required implementation, integration tests, migration checks, and rollback preparation are complete." \
   --tags=RELEASE
 ```
@@ -294,9 +287,8 @@ The actual release process belongs to the project’s deployment and operations 
 Record the release milestone:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Authentication token rotation released to production."
+ctx log add NOTE \
+  "Authentication token rotation released to production."
 ```
 
 If the rollout fails, do not treat the failed release as an ordinary completed task. Preserve the evidence and move the affected work into incident or recovery handling.
@@ -328,9 +320,8 @@ Distinguish between:
 Record important operational findings:
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="Authentication failures increased after rollout and require investigation."
+ctx log add ISSUE \
+  "Authentication failures increased after rollout and require investigation."
 ```
 
 The purpose of this stage is to connect what was delivered with what actually happened after delivery.
@@ -352,17 +343,15 @@ The immediate response may include:
 Create a dedicated recovery task:
 
 ```bash
-ctx task create \
-  --task="Investigate authentication failures after release" \
+ctx task create "Investigate authentication failures after release" \
   --description="Determine whether the release caused the increase in failed authentication requests."
 ```
 
 Record meaningful attempts and decisions:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Rollback reduced authentication failures; investigate the release before redeployment."
+ctx log add ATTEMPT \
+  "Rollback reduced authentication failures; investigate the release before redeployment."
 ```
 
 After the immediate problem is resolved, return the incident to the change portfolio. The follow-up may involve:
@@ -393,8 +382,7 @@ This may involve:
 Record decisions when the direction changes:
 
 ```bash
-ctx decision create \
-  --topic="Adopt a shared authentication validation policy" \
+ctx decision create "Adopt a shared authentication validation policy" \
   --reasoning="Repeated inconsistencies across services increased maintenance and security risk." \
   --tags=ARCHITECTURE,SECURITY
 ```
