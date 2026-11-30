@@ -18,19 +18,19 @@ Each task represents a unit of work that can be created, worked on, blocked, and
 For example:
 
 ```text
-T1: Build Project Management System (PENDING)
-+-- T2: Design System Architecture (PENDING)
-|   +-- T5: Design Database Schema (COMPLETED)
-|   +-- T6: Design API Structure (COMPLETED)
-|   +-- T7: Define Authentication Strategy (PENDING)
-+-- T3: Implement Core Features (PENDING)
-|   +-- T8: Implement User Management (IN PROGRESS)
-|   +-- T9: Implement Task Management (COMPLETED)
-|   +-- T10: Implement Notifications (PENDING)
-+-- T4: Testing and Deployment (PENDING)
-    +-- T11: Write Unit Tests (BLOCKED)
-    +-- T12: Run Integration Tests (PENDING)
-    +-- T13: Configure Production Deployment (PENDING)
+t1: Build Project Management System (PENDING)
++-- t2: Design System Architecture (PENDING)
+|   +-- t5: Design Database Schema (COMPLETED)
+|   +-- t6: Design API Structure (COMPLETED)
+|   +-- t7: Define Authentication Strategy (PENDING)
++-- t3: Implement Core Features (PENDING)
+|   +-- t8: Implement User Management (IN PROGRESS)
+|   +-- t9: Implement Task Management (COMPLETED)
+|   +-- t10: Implement Notifications (PENDING)
++-- t4: Testing and Deployment (PENDING)
+    +-- t11: Write Unit Tests (BLOCKED)
+    +-- t12: Run Integration Tests (PENDING)
+    +-- t13: Configure Production Deployment (PENDING)
 ```
 
 ## Task Lifecycle

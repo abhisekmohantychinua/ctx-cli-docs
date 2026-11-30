@@ -67,7 +67,7 @@ Adds the attempt and associates it with the task currently in progress.
 ### Attach an attempt to a specific task
 
 ```bash
-ctx attempt "Retried the request with a longer timeout." --task=T14
+ctx attempt "Retried the request with a longer timeout." --task=t14
 ```
 
-Adds the attempt and associates it with task `T14`.
+Adds the attempt and associates it with task `t14`.

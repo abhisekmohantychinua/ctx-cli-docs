@@ -48,7 +48,7 @@ The new task is created exactly as `ctx task create` would create it, including 
 
 The description is optional and follows the same rules as `ctx task create`: provide it with `--description=<description>` or enter it interactively with `--description`.
 
-A task can be nested up to three subtask levels. The new task receives a generated identifier using the `T` prefix.
+A task can be nested up to three subtask levels. The new task receives a generated identifier using the `t` prefix.
 
 ## Examples
 
@@ -71,10 +71,10 @@ Creates the task with a description and marks it as in progress.
 ### Add a subtask
 
 ```bash
-ctx task add "Confirm retry behavior" T2
+ctx task add "Confirm retry behavior" t2
 ```
 
-Creates the task under `T2` and marks it as in progress.
+Creates the task under `t2` and marks it as in progress.
 
 ### Enter the description interactively
 

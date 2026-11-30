@@ -47,15 +47,15 @@ When the session is inactive, CTX deletes it and prints its identifier.
 ### Delete an inactive session
 
 ```bash
-ctx session delete S4
+ctx session delete s4
 ```
 
-Deletes session `S4` and prints its identifier.
+Deletes session `s4` and prints its identifier.
 
 ### Try to delete the active session
 
 ```bash
-ctx session delete S5
+ctx session delete s5
 ```
 
 Reports an error when the specified session is currently active.

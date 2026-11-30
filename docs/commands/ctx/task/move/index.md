@@ -54,23 +54,23 @@ The task itself is moved without changing its other task information.
 ### Move a task under another task
 
 ```bash
-ctx task move T7 T2
+ctx task move t7 t2
 ```
 
-Moves task `T7` to become a subtask of `T2`.
+Moves task `t7` to become a subtask of `t2`.
 
 ### Move a task to the root
 
 ```bash
-ctx task move T7
+ctx task move t7
 ```
 
-Moves task `T7` to the root level.
+Moves task `t7` to the root level.
 
 ### Move a task to another parent
 
 ```bash
-ctx task move T7 T4
+ctx task move t7 t4
 ```
 
-Moves task `T7` from its current location to become a subtask of `T4`.
+Moves task `t7` from its current location to become a subtask of `t4`.

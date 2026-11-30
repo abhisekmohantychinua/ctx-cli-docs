@@ -50,23 +50,23 @@ If the specified task does not exist, the command reports an error and does not 
 ### Start a task
 
 ```bash
-ctx task start T7
+ctx task start t7
 ```
 
-Starts task `T7` and changes its status to `IN_PROGRESS`.
+Starts task `t7` and changes its status to `IN_PROGRESS`.
 
 ### Mark the current task as done and start another
 
 ```bash
-ctx task start T7 --end
+ctx task start t7 --end
 ```
 
-Marks the task currently in progress as done and starts task `T7`.
+Marks the task currently in progress as done and starts task `t7`.
 
 ### Use the `st` alias
 
 ```bash
-ctx task st T7
+ctx task st t7
 ```
 
-Starts task `T7` using the command alias.
+Starts task `t7` using the command alias.

@@ -72,10 +72,10 @@ Searches for logs whose tag is `ISSUE`.
 ### Find a specific log
 
 ```bash
-ctx log query -f id -x equals:L3
+ctx log query -f id -x equals:l3
 ```
 
-Searches for the log with identifier `L3`.
+Searches for the log with identifier `l3`.
 
 ### Find logs by note
 

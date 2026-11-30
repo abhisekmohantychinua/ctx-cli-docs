@@ -58,23 +58,23 @@ For complex work, marking child tasks as done explicitly can provide a more accu
 ### Mark a task as done
 
 ```bash
-ctx task done T4
+ctx task done t4
 ```
 
-Marks task `T4` as done and prints its identifier.
+Marks task `t4` as done and prints its identifier.
 
 ### Mark a task and its child tasks as done
 
 ```bash
-ctx task done T4 --cc
+ctx task done t4 --cc
 ```
 
-Marks task `T4` and its child tasks as done and prints all completed task identifiers.
+Marks task `t4` and its child tasks as done and prints all completed task identifiers.
 
 ### Mark a small group of child tasks as done together
 
 ```bash
-ctx task done T1 --cc
+ctx task done t1 --cc
 ```
 
 Marks the specified task and its child tasks as done in one operation.

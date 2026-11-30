@@ -13,12 +13,13 @@ The decision data model contains the information CTX uses to identify the decisi
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the decision. |
+| schemaVersion | String | Yes | Major CTX version of the decision's data schema. |
 | topic | String | Yes | Subject or area to which the decision relates. |
 | reasoning | String | No | Explanation of the decision and the reasoning behind it. |
 | tags | List of String | No | Optional collection of tags used to classify the decision. |
 | timestamp | Date | Yes | Timestamp at which the decision was recorded. |
 | referenceType | Enum | No | Type of execution record referenced by the decision. |
-| referenceId | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
+| referenceIdentifier | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
 
 ## Field Details
 
@@ -26,6 +27,12 @@ The decision data model contains the information CTX uses to identify the decisi
 
 - The decision identifier uniquely identifies the decision within the project context.
 - It is generated when the decision is created and remains unchanged during its lifetime.
+
+### schemaVersion
+
+- `schemaVersion` records the major version of the CTX data schema used by the decision.
+- The value is a string, such as `"1"` or `"2"`.
+- It is required and does not change during the decision's lifetime.
 
 ### topic
 
@@ -62,7 +69,7 @@ The decision data model contains the information CTX uses to identify the decisi
 
 - The field is optional.
 
-### referenceId
+### referenceIdentifier
 
-- `referenceId` identifies the specific session or task referenced by the decision.
+- `referenceIdentifier` identifies the specific session or task referenced by the decision.
 - It is used together with `referenceType` to indicate which record the decision is associated with.

@@ -23,7 +23,7 @@ A log or decision is easier to understand when its surrounding context is known.
 Consider a log without a reference:
 
 ```text
-ID               L2
+ID               l2
 Timestamp        31 Aug 2026 11:35:55 AM IST
 Tag              ISSUE
 
@@ -36,17 +36,17 @@ The log tells you what happened, but not where it happened.
 Now attach a task reference:
 
 ```text
-T14      PENDING       Implement payment retry.
+t14      PENDING       Implement payment retry.
 ```
 
 The same log now has execution context.
 
 ```text
-ID               L2
+ID               l2
 Timestamp        31 Aug 2026 11:35:55 AM IST
 Tag              ISSUE
 Reference        TASK
-Reference ID     T14
+Reference ID     t14
 
 Note
 Payment API returns an invalid response.
@@ -93,11 +93,11 @@ Description
 Can be associated with a log
 
 ```text
-ID               L3
+ID               l3
 Timestamp        31 Aug 2026 11:49:14 AM IST
 Tag              NOTE
 Reference        TASK
-Reference ID     T14
+Reference ID     t14
 
 Note
 Stripe timeout occurs after 10 seconds.
@@ -106,11 +106,11 @@ Stripe timeout occurs after 10 seconds.
 And a decision
 
 ```text
-ID               D2
+ID               d2
 Timestamp        31 Aug 2026 11:51:23 AM IST
 Topic            Use idempotency keys for retry protection.
 Reference        TASK
-Reference ID     T14
+Reference ID     t14
 
 Tags
 --
@@ -126,7 +126,7 @@ A session reference associates a log or decision with a specific session. Use a 
 For example, a session about implementing payment retry:
 
 ```text
-ID           S2
+ID           s2
 Status       ACTIVE
 Started      31 Aug 2026 11:54:38 AM IST
 Ended        --
@@ -138,11 +138,11 @@ Implementing payment retry feature.
 Can be associated with a log
 
 ```text
-ID               L4
+ID               l4
 Timestamp        31 Aug 2026 11:55:12 AM IST
 Tag              NOTE
 Reference        SESSION
-Reference ID     S2
+Reference ID     s2
 
 Note
 Investigated webhook processing.
@@ -151,11 +151,11 @@ Investigated webhook processing.
 And a decision
 
 ```text
-ID               D3
+ID               d3
 Timestamp        31 Aug 2026 11:57:45 AM IST
 Topic            Use the provider's asynchronous webhook flow.
 Reference        SESSION
-Reference ID     S2
+Reference ID     s2
 
 Tags
 --
@@ -204,15 +204,15 @@ Provide the identifier when you want to reference a specific session or task.
 For example:
 
 ```bash
-ctx log add "Investigated webhook processing." --task T5
+ctx log add "Investigated webhook processing." --task t5
 ```
 
-creates a log associated with task `T5`.
+creates a log associated with task `t5`.
 
 A decision can be associated in the same way:
 
 ```bash
-ctx dec create "Use the provider's asynchronous webhook flow." --session S2
+ctx dec create "Use the provider's asynchronous webhook flow." --session s2
 ```
 
 CTX validates the supplied identifier before attaching the reference.
@@ -262,18 +262,18 @@ References are validated according to the option provided.
 For a task reference:
 
 ```text
---task T5
+--task t5
 ```
 
-CTX verifies that task `T5` exists.
+CTX verifies that task `t5` exists.
 
 For a session reference:
 
 ```text
---session S2
+--session s2
 ```
 
-CTX verifies that session `S2` exists.
+CTX verifies that session `s2` exists.
 
 When the identifier is omitted:
 
@@ -309,19 +309,19 @@ This is useful when:
 For example, a decision can be associated with a task:
 
 ```bash
-ctx decision update D1 ref --task T5
+ctx decision update d1 ref --task t5
 ```
 
 Or with a session:
 
 ```bash
-ctx decision update D1 ref --session S2
+ctx decision update d1 ref --session s2
 ```
 
 A log can be updated in the same way:
 
 ```bash
-ctx log update L1 ref --task T5
+ctx log update l1 ref --task t5
 ```
 
 The same reference rules apply when updating:
@@ -350,11 +350,11 @@ References give logs additional execution context without changing what the log 
 For example:
 
 ```text
-ID               L3
+ID               l3
 Timestamp        31 Aug 2026 11:49:14 AM IST
 Tag              NOTE
 Reference        TASK
-Reference ID     T14
+Reference ID     t14
 
 Note
 Stripe timeout occurs after 10 seconds.
@@ -367,11 +367,11 @@ The reference simply identifies the task to which that event belongs.
 A log can also reference a session:
 
 ```text
-ID               L4
+ID               l4
 Timestamp        31 Aug 2026 11:55:12 AM IST
 Tag              NOTE
 Reference        SESSION
-Reference ID     S2
+Reference ID     s2
 
 Note
 Investigated webhook processing.
@@ -386,11 +386,11 @@ References are especially useful for decisions because they preserve where a dec
 For example:
 
 ```text
-ID               D2
+ID               d2
 Timestamp        31 Aug 2026 11:51:23 AM IST
 Topic            Use idempotency keys for retry protection.
 Reference        TASK
-Reference ID     T14
+Reference ID     t14
 
 Tags
 --
@@ -402,11 +402,11 @@ Use idempotency keys on retryable operations so repeated requests can be safely 
 A decision may also belong to a session:
 
 ```text
-ID               D3
+ID               d3
 Timestamp        31 Aug 2026 11:57:45 AM IST
 Topic            Use the provider's asynchronous webhook flow.
 Reference        SESSION
-Reference ID     S2
+Reference ID     s2
 
 Tags
 --
@@ -441,8 +441,8 @@ They allow a log or decision to say **This belongs to that task** or **This happ
 Use an explicit identifier when you know the exact context:
 
 ```text
---task T5
---session S2
+--task t5
+--session s2
 ```
 
 Use the option without an identifier when the record belongs to the active context:

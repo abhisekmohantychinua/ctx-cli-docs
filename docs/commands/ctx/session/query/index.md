@@ -72,10 +72,10 @@ Searches for sessions whose status is `ACTIVE`.
 ### Find a specific session
 
 ```bash
-ctx session query -f id -x equals:S4
+ctx session query -f id -x equals:s4
 ```
 
-Searches for the session with identifier `S4`.
+Searches for the session with identifier `s4`.
 
 ### Find sessions by notes
 

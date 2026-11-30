@@ -67,7 +67,7 @@ Adds the note and associates it with the task currently in progress.
 ### Attach a note to a specific session
 
 ```bash
-ctx note "Started the payment retry investigation." --session=S4
+ctx note "Started the payment retry investigation." --session=s4
 ```
 
-Adds the note and associates it with session `S4`.
+Adds the note and associates it with session `s4`.

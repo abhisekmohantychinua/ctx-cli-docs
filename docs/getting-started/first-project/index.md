@@ -145,22 +145,22 @@ ctx task create "Build apiwatch first version" \
   --description="Create a small Python CLI that stores API endpoints, checks their health, records results, and prints a report."
 ```
 
-In a fresh project, this will usually create `T1`.
+In a fresh project, this will usually create `t1`.
 
-Create subtasks under `T1`:
+Create subtasks under `t1`:
 
 ```bash
-ctx task create "Scaffold the Python CLI" T1 \
+ctx task create "Scaffold the Python CLI" t1 \
   --description="Create package structure, command entry point, endpoint storage, and tests for add/list behavior."
 ```
 
 ```bash
-ctx task create "Implement endpoint checks" T1 \
+ctx task create "Implement endpoint checks" t1 \
   --description="Check configured endpoints, classify health, handle failures, and store check results."
 ```
 
 ```bash
-ctx task create "Review and finish v1" T1 \
+ctx task create "Review and finish v1" t1 \
   --description="Run tests, improve small CLI rough edges, and record final project history."
 ```
 
@@ -173,7 +173,7 @@ ctx task tree
 Start the first implementation task:
 
 ```bash
-ctx task start T2
+ctx task start t2
 ```
 
 Record why you are starting small:
@@ -295,7 +295,7 @@ ctx log add NOTE \
 Mark the task as done:
 
 ```bash
-ctx task done T2
+ctx task done t2
 ```
 
 End the session:
@@ -371,7 +371,7 @@ ctx start "Resume apiwatch after interruption and implement endpoint health chec
 Start the next task:
 
 ```bash
-ctx task start T3
+ctx task start t3
 ```
 
 Record the resumption:
@@ -498,7 +498,7 @@ ctx log add NOTE \
 Mark the task as done:
 
 ```bash
-ctx task done T3
+ctx task done t3
 ```
 
 End the session:
@@ -525,7 +525,7 @@ ctx start "Review apiwatch v1, keep scope small, and finish the first project."
 Start the final task:
 
 ```bash
-ctx task start T4
+ctx task start t4
 ```
 
 Inspect the current state:
@@ -593,8 +593,8 @@ ctx decision create "Finish apiwatch v1 without adding scheduling or alerts" \
 Mark the final task and the parent task as done:
 
 ```bash
-ctx task done T4
-ctx task done T1
+ctx task done t4
+ctx task done t1
 ```
 
 End the session:
@@ -715,11 +715,11 @@ ctx init
 ctx generate instruction --preset=codex
 ctx start "Start apiwatch and build the first usable CLI scaffold."
 ctx task create "Build apiwatch first version"
-ctx task create "Scaffold the Python CLI" T1
-ctx task start T2
+ctx task create "Scaffold the Python CLI" t1
+ctx task start t2
 ctx log add ATTEMPT "Asked AI to scaffold the CLI." --task
 ctx decision create "Keep apiwatch v1 as a local Python CLI" --task
-ctx task done T2
+ctx task done t2
 ctx session end
 ```
 
@@ -730,15 +730,15 @@ ctx status
 ctx task tree
 ctx logs --count=10
 ctx start "Resume apiwatch after interruption and implement endpoint health checks."
-ctx task start T3
+ctx task start t3
 ctx log add NOTE "Resumed from CTX context before asking AI to continue." --task
 ```
 
 And finished with review and history:
 
 ```bash
-ctx task done T4
-ctx task done T1
+ctx task done t4
+ctx task done t1
 ctx session end
 ctx session query -f status -x equals:INACTIVE --output=pretty-json
 ctx task query -f status -x equals:COMPLETED --output=pretty-json

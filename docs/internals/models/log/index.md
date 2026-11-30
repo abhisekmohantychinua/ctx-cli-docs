@@ -13,11 +13,12 @@ The log data model contains the information CTX uses to describe the event, reco
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the log. |
+| schemaVersion | String | Yes | Major CTX version of the log's data schema. |
 | note | String | Yes | The content of the log. |
 | timestamp | Date | Yes | Timestamp at which the log was recorded. |
 | tag | Enum | Yes | Classification of the log. |
 | referenceType | Enum | No | Type of execution record referenced by the log. |
-| referenceId | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
+| referenceIdentifier | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
 
 ## Field Details
 
@@ -25,6 +26,12 @@ The log data model contains the information CTX uses to describe the event, reco
 
 - The log identifier uniquely identifies the log within the project context.
 - It is generated when the log is created and does not change during its lifetime.
+
+### schemaVersion
+
+- `schemaVersion` records the major version of the CTX data schema used by the log.
+- The value is a string, such as `"1"` or `"2"`.
+- It is required and does not change during the log's lifetime.
 
 ### note
 
@@ -63,7 +70,7 @@ The log data model contains the information CTX uses to describe the event, reco
 
 - The field is optional.
 
-### referenceId
+### referenceIdentifier
 
-- `referenceId` identifies the specific session or task referenced by the log.
+- `referenceIdentifier` identifies the specific session or task referenced by the log.
 - It is used together with `referenceType` to indicate which record the log is associated with.

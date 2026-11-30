@@ -56,31 +56,31 @@ If the provided identifier does not match an existing task, the command reports 
 ### Update the task name
 
 ```bash
-ctx task update T7 --task="Define authentication strategy"
+ctx task update t7 --task="Define authentication strategy"
 ```
 
-Updates the name of task `T7`.
+Updates the name of task `t7`.
 
 ### Update the task description
 
 ```bash
-ctx task update T7 --description="Document the authentication approach."
+ctx task update t7 --description="Document the authentication approach."
 ```
 
-Updates the description of task `T7`.
+Updates the description of task `t7`.
 
 ### Change the task status
 
 ```bash
-ctx task update T7 --status=IN_PROGRESS
+ctx task update t7 --status=IN_PROGRESS
 ```
 
-Changes the status of task `T7` to `IN_PROGRESS`.
+Changes the status of task `t7` to `IN_PROGRESS`.
 
 ### Update multiple fields
 
 ```bash
-ctx task update T7 --task="Implement authentication" --description="Add login and token handling." --status=IN_PROGRESS
+ctx task update t7 --task="Implement authentication" --description="Add login and token handling." --status=IN_PROGRESS
 ```
 
 Updates the task name, description, and status together.
@@ -88,7 +88,7 @@ Updates the task name, description, and status together.
 ### Enter a value interactively
 
 ```bash
-ctx task update T7 --task
+ctx task update t7 --task
 ```
 
 Prompts for the new task name before updating the task.
@@ -96,7 +96,7 @@ Prompts for the new task name before updating the task.
 ### Update without changing fields
 
 ```bash
-ctx task update T7
+ctx task update t7
 ```
 
 Runs the update operation without changing any task fields and returns the task identifier.

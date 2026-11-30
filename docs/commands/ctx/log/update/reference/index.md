@@ -47,39 +47,39 @@ The command operates on the reference of the log and does not change the other l
 ### Reference a log to a session
 
 ```bash
-ctx log update L3 reference --session=S1
+ctx log update l3 reference --session=s1
 ```
 
-Associates log `L3` with session `S1`.
+Associates log `l3` with session `s1`.
 
 ### Reference a log to a task
 
 ```bash
-ctx log update L3 reference --task=T5
+ctx log update l3 reference --task=t5
 ```
 
-Associates log `L3` with task `T5`.
+Associates log `l3` with task `t5`.
 
 ### Reference a log to the active session
 
 ```bash
-ctx log update L3 reference --session
+ctx log update l3 reference --session
 ```
 
-Associates log `L3` with the active session.
+Associates log `l3` with the active session.
 
 ### Reference a log to the active task
 
 ```bash
-ctx log update L3 reference --task
+ctx log update l3 reference --task
 ```
 
-Associates log `L3` with the active task.
+Associates log `l3` with the active task.
 
 ### Remove the log reference
 
 ```bash
-ctx log update L3 reference
+ctx log update l3 reference
 ```
 
-Removes the existing session or task reference from log `L3`.
+Removes the existing session or task reference from log `l3`.

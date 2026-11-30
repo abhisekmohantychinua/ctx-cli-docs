@@ -67,7 +67,7 @@ Adds the idea and associates it with the task currently in progress.
 ### Attach an idea to a specific task
 
 ```bash
-ctx idea "Add a metric for retry counts." --task=T14
+ctx idea "Add a metric for retry counts." --task=t14
 ```
 
-Adds the idea and associates it with task `T14`.
+Adds the idea and associates it with task `t14`.

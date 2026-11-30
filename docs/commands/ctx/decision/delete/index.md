@@ -45,7 +45,7 @@ If the provided identifier does not match an existing decision, the command repo
 ### Delete a decision
 
 ```bash
-ctx decision delete D1
+ctx decision delete d1
 ```
 
-Deletes decision `D1` and prints its identifier.
+Deletes decision `d1` and prints its identifier.

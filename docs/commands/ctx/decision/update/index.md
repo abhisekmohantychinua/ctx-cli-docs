@@ -57,23 +57,23 @@ The command also supports updating a decision reference through the `reference` 
 ### Update the decision topic
 
 ```bash
-ctx decision update D1 --topic="Use PostgreSQL for the application database"
+ctx decision update d1 --topic="Use PostgreSQL for the application database"
 ```
 
-Updates the topic of decision `D1`.
+Updates the topic of decision `d1`.
 
 ### Update the decision reasoning
 
 ```bash id="8p4m2v"
-ctx decision update D1 --reasoning="PostgreSQL provides the relational integrity and transaction support required by the application."
+ctx decision update d1 --reasoning="PostgreSQL provides the relational integrity and transaction support required by the application."
 ```
 
-Updates the reasoning of decision `D1`.
+Updates the reasoning of decision `d1`.
 
 ### Enter the reasoning interactively
 
 ```bash id="3k7n5q"
-ctx decision update D1 --reasoning
+ctx decision update d1 --reasoning
 ```
 
 Prompts for the new reasoning before updating the decision.
@@ -81,23 +81,23 @@ Prompts for the new reasoning before updating the decision.
 ### Update multiple fields
 
 ```bash id="5v9x1m"
-ctx decision update D1 --topic="Use PostgreSQL for the application database" --reasoning="Fits the application's relational and transaction requirements."
+ctx decision update d1 --topic="Use PostgreSQL for the application database" --reasoning="Fits the application's relational and transaction requirements."
 ```
 
-Updates both the topic and reasoning of decision `D1`.
+Updates both the topic and reasoning of decision `d1`.
 
 ### Update a decision reference
 
 ```bash id="2q6w8p"
-ctx decision update D1 reference --task=T5
+ctx decision update d1 reference --task=t5
 ```
 
-Updates the reference associated with decision `D1`.
+Updates the reference associated with decision `d1`.
 
 ### Use the `u` alias
 
 ```bash id="7m4c9x"
-ctx decision u D1 --reasoning="Updated after reviewing the database requirements."
+ctx decision u d1 --reasoning="Updated after reviewing the database requirements."
 ```
 
-Updates decision `D1` using the command alias.
+Updates decision `d1` using the command alias.

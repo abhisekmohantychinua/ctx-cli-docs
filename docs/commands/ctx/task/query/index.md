@@ -72,10 +72,10 @@ Searches for tasks whose status is `PENDING`.
 ### Find a specific task
 
 ```bash
-ctx task query -f id -x equals:T7
+ctx task query -f id -x equals:t7
 ```
 
-Searches for the task with identifier `T7`.
+Searches for the task with identifier `t7`.
 
 ### Find tasks by name
 

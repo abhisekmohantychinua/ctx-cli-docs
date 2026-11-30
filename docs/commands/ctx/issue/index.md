@@ -67,7 +67,7 @@ Adds the issue and associates it with the task currently in progress.
 ### Attach an issue to a specific session
 
 ```bash
-ctx issue "Sandbox access is required to reproduce the timeout." --session=S4
+ctx issue "Sandbox access is required to reproduce the timeout." --session=s4
 ```
 
-Adds the issue and associates it with session `S4`.
+Adds the issue and associates it with session `s4`.

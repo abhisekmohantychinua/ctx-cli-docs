@@ -88,10 +88,10 @@ Adds the log and associates it with the active session.
 ### Attach a log to a specific task
 
 ```bash
-ctx log add ATTEMPT "Testing exponential backoff." --task=T14
+ctx log add ATTEMPT "Testing exponential backoff." --task=t14
 ```
 
-Adds the log and associates it with task `T14`.
+Adds the log and associates it with task `t14`.
 
 ### Use the `a` alias
 

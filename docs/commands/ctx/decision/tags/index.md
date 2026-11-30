@@ -52,23 +52,23 @@ A tag operation must be provided through one of its subcommands.
 ### Add tags to a decision
 
 ```bash
-ctx decision tags D3 add
+ctx decision tags d3 add
 ```
 
-Starts the tag addition operation for decision `D3`.
+Starts the tag addition operation for decision `d3`.
 
 ### Remove tags from a decision
 
 ```bash
-ctx decision tags D3 remove
+ctx decision tags d3 remove
 ```
 
-Starts the tag removal operation for decision `D3`.
+Starts the tag removal operation for decision `d3`.
 
 ### Show available tag commands
 
 ```bash
-ctx decision tags D3 --help
+ctx decision tags d3 --help
 ```
 
-Displays the available tag management operations for decision `D3`.
+Displays the available tag management operations for decision `d3`.

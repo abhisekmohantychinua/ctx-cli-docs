@@ -59,39 +59,39 @@ Use the `reference` subcommand when the session or task reference of a log needs
 ### Update the log note
 
 ```bash
-ctx log update L4 --note="Payment API timeout confirmed."
+ctx log update l4 --note="Payment API timeout confirmed."
 ```
 
-Updates the note of log `L4`.
+Updates the note of log `l4`.
 
 ### Update the log tag
 
 ```bash
-ctx log update L4 --tag=ISSUE
+ctx log update l4 --tag=ISSUE
 ```
 
-Changes the tag of log `L4` to `ISSUE`.
+Changes the tag of log `l4` to `ISSUE`.
 
 ### Update multiple fields
 
 ```bash
-ctx log update L4 --tag=ATTEMPT --note="Retry strategy tested successfully."
+ctx log update l4 --tag=ATTEMPT --note="Retry strategy tested successfully."
 ```
 
-Updates both the tag and note of log `L4`.
+Updates both the tag and note of log `l4`.
 
 ### Update a log reference
 
 ```bash
-ctx log update L4 reference --task=T14
+ctx log update l4 reference --task=t14
 ```
 
-Updates the reference of log `L4`.
+Updates the reference of log `l4`.
 
 ### Update without changing fields
 
 ```bash
-ctx log update L4
+ctx log update l4
 ```
 
 Runs the update operation without changing any log fields and returns the log identifier.

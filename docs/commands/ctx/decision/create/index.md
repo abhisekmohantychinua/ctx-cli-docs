@@ -50,7 +50,7 @@ A decision can be associated with either a session or a task using `--session` o
 
 Only one reference can be assigned to a decision at a time. When a reference option is used without an identifier, the active session or task is used.
 
-The decision receives a generated identifier using the `D` prefix and records the time when it is created. See [Identifier](../../../../internals/identifier/) for more information about identifier generation.
+The decision receives a generated identifier using the `d` prefix and records the time when it is created. See [Identifier](../../../../internals/identifier/) for more information about identifier generation.
 
 ## Examples
 
@@ -97,7 +97,7 @@ Creates the decision and associates it with the active session.
 ### Reference a task
 
 ```bash
-ctx decision create "Use PostgreSQL for the application database" --task=T5
+ctx decision create "Use PostgreSQL for the application database" --task=t5
 ```
 
-Creates the decision and associates it with task `T5`.
+Creates the decision and associates it with task `t5`.

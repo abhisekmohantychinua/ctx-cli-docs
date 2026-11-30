@@ -46,7 +46,7 @@ If CTX reports that no project context exists (exit code `103`), do not initiali
 
 Tasks and sessions are independent dimensions: a task may continue across sessions, and a session may contain work on several tasks. Logs and decisions may optionally reference either one task or one session, never both. Supplying `--task` or `--session` without an identifier refers to the active record of that kind; use it only when that association is genuinely correct.
 
-CTX identifiers are stable, local, and domain-specific: `S` for sessions, `T` for tasks, `L` for logs, and `D` for decisions—for example, `T12`. Preserve them when referring to CTX records.
+CTX identifiers are stable, local, and domain-specific: `s` for sessions, `t` for tasks, `l` for logs, and `d` for decisions—for example, `t12`. Preserve them when referring to CTX records.
 
 ## Working practices
 
@@ -56,14 +56,14 @@ Record a log after a meaningful discovery, failed or validated approach, importa
 
 ```bash
 ctx log add ISSUE "OAuth callback returns 401 when state is missing." --task
-ctx log add ATTEMPT "Middleware validation did not resolve the production callback failure." --task=T12
+ctx log add ATTEMPT "Middleware validation did not resolve the production callback failure." --task=t12
 ```
 
 For quick entries, use the matching shortcuts. They behave like `ctx log add` with the tag supplied for you, and take the note as an argument:
 
 ```bash
 ctx note "Payment provider sandbox is reachable again." --task
-ctx attempt "Retried with exponential backoff; the timeout still occurs." --task=T12
+ctx attempt "Retried with exponential backoff; the timeout still occurs." --task=t12
 ctx issue "OAuth callback returns 401 when state is missing." --task
 ctx idea "Cache the provider token between retries." --task
 ```
@@ -102,8 +102,8 @@ If another session or task is active, do not silently replace it. `ctx start --e
 For a blocked task, state the blocker and preserve the useful context:
 
 ```bash
-ctx task block T12 --reason="Waiting for payment-provider sandbox access."
-ctx log add ISSUE "Sandbox access is required to reproduce the timeout." --task=T12
+ctx task block t12 --reason="Waiting for payment-provider sandbox access."
+ctx log add ISSUE "Sandbox access is required to reproduce the timeout." --task=t12
 ```
 
 ## Output and failures

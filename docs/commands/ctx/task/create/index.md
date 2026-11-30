@@ -48,7 +48,7 @@ The description is optional and can be provided directly with `--description=<de
 
 A task can be nested up to three subtask levels. Creating a task below the maximum supported depth is rejected.
 
-The task receives a generated identifier using the `T` prefix. See [Identifier](../../../../internals/identifier/) for more information about identifier generation.
+The task receives a generated identifier using the `t` prefix. See [Identifier](../../../../internals/identifier/) for more information about identifier generation.
 
 Every newly created task starts with `PENDING` status and an empty list of subtasks.
 
@@ -73,10 +73,10 @@ Creates a root task with the specified description.
 ### Create a subtask
 
 ```bash
-ctx task create "Define service layer for business logic" T2
+ctx task create "Define service layer for business logic" t2
 ```
 
-Creates the new task as a subtask of `T2`.
+Creates the new task as a subtask of `t2`.
 
 ### Enter the description interactively
 

@@ -45,7 +45,7 @@ If the provided identifier does not match an existing log, the command reports a
 ### Delete a log
 
 ```bash
-ctx log delete L3
+ctx log delete l3
 ```
 
-Deletes log `L3` and prints its identifier.
+Deletes log `l3` and prints its identifier.

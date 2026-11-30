@@ -52,15 +52,15 @@ If the provided identifier does not match an existing session, the command repor
 ### Update session notes
 
 ```bash
-ctx session update S4 --notes="Working on payment retry tests."
+ctx session update s4 --notes="Working on payment retry tests."
 ```
 
-Updates the notes of session `S4`.
+Updates the notes of session `s4`.
 
 ### Enter session notes interactively
 
 ```bash
-ctx session update S4 --notes
+ctx session update s4 --notes
 ```
 
 Prompts for the new session notes before updating the session.
@@ -68,7 +68,7 @@ Prompts for the new session notes before updating the session.
 ### Update a session without providing new values
 
 ```bash
-ctx session update S4
+ctx session update s4
 ```
 
 Updates the specified session without changing its current notes.

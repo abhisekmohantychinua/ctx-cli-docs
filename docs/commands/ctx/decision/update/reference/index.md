@@ -47,39 +47,39 @@ The command only changes the decision reference and does not modify the decision
 ### Reference a decision to a session
 
 ```bash
-ctx decision update D3 reference --session=S1
+ctx decision update d3 reference --session=s1
 ```
 
-Associates decision `D3` with session `S1`.
+Associates decision `d3` with session `s1`.
 
 ### Reference a decision to a task
 
 ```bash
-ctx decision update D3 reference --task=T5
+ctx decision update d3 reference --task=t5
 ```
 
-Associates decision `D3` with task `T5`.
+Associates decision `d3` with task `t5`.
 
 ### Reference a decision to the active session
 
 ```bash
-ctx decision update D3 reference --session
+ctx decision update d3 reference --session
 ```
 
-Associates decision `D3` with the active session.
+Associates decision `d3` with the active session.
 
 ### Reference a decision to the active task
 
 ```bash
-ctx decision update D3 reference --task
+ctx decision update d3 reference --task
 ```
 
-Associates decision `D3` with the active task.
+Associates decision `d3` with the active task.
 
 ### Remove the decision reference
 
 ```bash
-ctx decision update D3 reference
+ctx decision update d3 reference
 ```
 
-Removes the existing session or task reference from decision `D3`.
+Removes the existing session or task reference from decision `d3`.

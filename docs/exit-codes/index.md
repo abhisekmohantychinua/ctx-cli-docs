@@ -176,10 +176,10 @@ A caller can use the returned code to determine whether a command succeeded and,
 For example:
 
 ```bash
-ctx task start T12
+ctx task start t12
 ```
 
-If task `T12` cannot be started because another task is already in progress, CTX returns error code `360`.
+If task `t12` cannot be started because another task is already in progress, CTX returns error code `360`.
 
 A script can therefore handle the result using the process exit code without parsing the human-readable error message.
 

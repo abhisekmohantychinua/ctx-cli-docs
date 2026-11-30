@@ -344,9 +344,9 @@ The second may be appropriate in internal architecture documentation, but it is 
 A command example should have a reason to exist. Include enough context to understand why the command is being run and what the user should expect.
 
 ```bash
-ctx session start -n "Implementing authentication"
-ctx task create -t "Add OAuth callback"
-ctx log "The callback returns 401"
+ctx session start "Implementing authentication"
+ctx task create "Add OAuth callback"
+ctx log add "The callback returns 401"
 ```
 
 Then explain the result:
@@ -690,7 +690,7 @@ Use full stops for complete sentences. Use commas where they improve readability
 Use backticks for command names, options, field names, and code.
 
 ```bash
-ctx session start --notes "Working on authentication"
+ctx session start "Working on authentication"
 ```
 
 ## 14. A writing process for every page

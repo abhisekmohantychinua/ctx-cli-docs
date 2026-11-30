@@ -53,15 +53,15 @@ References associated with the deleted task are removed as part of the deletion.
 ### Delete a task
 
 ```bash
-ctx task delete T7
+ctx task delete t7
 ```
 
-Deletes task `T7` and prints its identifier.
+Deletes task `t7` and prints its identifier.
 
 ### Delete a task with subtasks
 
 ```bash
-ctx task delete T4
+ctx task delete t4
 ```
 
-Deletes task `T4` while preserving its subtasks by moving them to the root level.
+Deletes task `t4` while preserving its subtasks by moving them to the root level.

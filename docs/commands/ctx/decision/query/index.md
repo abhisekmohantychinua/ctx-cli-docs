@@ -72,10 +72,10 @@ Searches for decisions whose topic contains `database`.
 ### Find a specific decision
 
 ```bash
-ctx decision query -f id -x equals:D1
+ctx decision query -f id -x equals:d1
 ```
 
-Searches for the decision with identifier `D1`.
+Searches for the decision with identifier `d1`.
 
 ### Find decisions by reasoning
 

@@ -13,6 +13,7 @@ The session data model contains the information CTX uses to identify the session
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the session. |
+| schemaVersion | String | Yes | Major CTX version of the session's data schema. |
 | notes | String | No | Short notes describing the purpose or context of the session. |
 | createdAt | Date | Yes | Timestamp at which the session started. |
 | endedAt | Date | No | Timestamp at which the session ended. `null` while the session is active. |
@@ -24,6 +25,12 @@ The session data model contains the information CTX uses to identify the session
 
 - The session identifier uniquely identifies a session within the project context.
 - The identifier is generated when the session is created and does not change during the session's lifetime.
+
+### schemaVersion
+
+- `schemaVersion` records the major version of the CTX data schema used by the session.
+- The value is a string, such as `"1"` or `"2"`.
+- It is required and does not change during the session's lifetime.
 
 ### notes
 
