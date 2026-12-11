@@ -13,7 +13,7 @@ Search logs using filters and sorting.
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --field | -f | | Field used for filtering. Available fields: id, note, timestamp, tag, referenceType, referenceIdentifier. Defaults to `tag`. |
+| --field | -f | | Field used for filtering. Available fields: id, note, timestamp, tag, createdAt, lastModifiedAt, referenceType, referenceIdentifier. Defaults to `tag`. |
 | --expression | -x | Yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `timestamp`. |
 | --sort | | | Sort direction (`ASC` or `DESC`). |
@@ -39,7 +39,7 @@ It is useful when you need to locate a log by its identifier, note, timestamp, t
 
 The command requires a filter expression and uses `tag` as the default field when no field is specified.
 
-The available filter fields are `id`, `note`, `timestamp`, `tag`, `referenceType`, and `referenceIdentifier`.
+The available filter fields are `id`, `note`, `timestamp`, `tag`, `createdAt`, `lastModifiedAt`, `referenceType`, and `referenceIdentifier`.
 
 Results are sorted by `timestamp` by default. A different sort field and direction can be selected when needed.
 

@@ -103,8 +103,10 @@ Session queries support:
 | --- | --- |
 | `id` | String expression |
 | `status` | Enum expression |
-| `createdAt` | Date expression |
+| `startedAt` | Date expression |
 | `endedAt` | Date expression |
+| `createdAt` | Date expression |
+| `lastModifiedAt` | Date expression |
 | `notes` | String expression |
 
 The default filter field is `status`. The default sort field is `createdAt`.
@@ -121,6 +123,7 @@ Task queries support:
 | `status` | Enum expression |
 | `createdAt` | Date expression |
 | `completedAt` | Date expression |
+| `lastModifiedAt` | Date expression |
 | `blockReason` | String expression |
 
 The default filter field is `status`. The default sort field is `createdAt`.
@@ -135,6 +138,8 @@ Log queries support:
 | `note` | String expression |
 | `timestamp` | Date expression |
 | `tag` | Enum expression |
+| `createdAt` | Date expression |
+| `lastModifiedAt` | Date expression |
 | `referenceType` | String expression |
 | `referenceIdentifier` | String expression |
 
@@ -151,6 +156,8 @@ Decision queries support:
 | `reasoning` | String expression |
 | `timestamp` | Date expression |
 | `tags` | String expression |
+| `createdAt` | Date expression |
+| `lastModifiedAt` | Date expression |
 | `referenceType` | String expression |
 | `referenceIdentifier` | String expression |
 

@@ -80,6 +80,23 @@ Notes are provided as the command argument, so quote them when they contain spac
 
 Notes belong to the session itself. Events that occur during the session belong in logs, not in the session notes.
 
+## Session Timing
+
+CTX records the period of work separately from the record's audit timestamps:
+
+- `startedAt` records when the period of work began. It can be corrected with `ctx session update --started-at`.
+- `endedAt` records when the period of work ended. Setting it to `null` with `ctx session update --ended-at=null` makes the session active again.
+- `createdAt` records when the session record was created.
+- `lastModifiedAt` records when the record was last changed.
+
+`createdAt` and `lastModifiedAt` are audit fields. CTX maintains them automatically, and they are not part of the session's meaning.
+
+## Updating a Session
+
+Use `ctx session update` to correct session timing or notes. The command accepts one or more session identifiers and validates every proposed session before any is saved.
+
+The project must keep at most one active session. An update that would leave more than one session active is rejected as a whole.
+
 ## Sessions and Tasks
 
 Sessions and tasks represent different dimensions of project execution. A **session** represents a period of work. A **task** represents the work being performed. A session can continue across multiple tasks. Similarly, a task can be completed across multiple sessions.

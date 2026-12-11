@@ -309,33 +309,42 @@ This is useful when:
 For example, a decision can be associated with a task:
 
 ```bash
-ctx decision update d1 ref --task t5
+ctx decision update d1 --reference --task=t5
 ```
 
 Or with a session:
 
 ```bash
-ctx decision update d1 ref --session s2
+ctx decision update d1 --reference --session=s2
 ```
 
 A log can be updated in the same way:
 
 ```bash
-ctx log update l1 ref --task t5
+ctx log update l1 --reference --task=t5
 ```
 
-The same reference rules apply when updating:
+Reference updates happen only when `--reference` is supplied. The same reference rules apply:
 
+- `--reference` is required when `--task` or `--session` is provided
 - `--task` and `--session` are mutually exclusive
 - an explicit identifier must exist
 - an option without an identifier resolves the active record
-- no reference options leave the record without a reference
+- `--reference` without `--task` or `--session` removes the existing reference
+- omitting `--reference` leaves the existing reference unchanged
 
 When an existing reference is changed, the previous reference is replaced.
 
 ## Removing a Reference
 
 A reference can be removed from a log or decision when the association is no longer needed.
+
+Supplying `--reference` without `--task` or `--session` removes the existing reference:
+
+```bash
+ctx log update l1 --reference
+ctx decision update d1 --reference
+```
 
 Removing a reference does not delete the log, decision, task, or session.
 
@@ -428,6 +437,7 @@ References follow a small set of consistent rules:
 - A reference option without an identifier resolves the corresponding active record.
 - An active reference fails when no active record of that type exists.
 - A log or decision can remain unreferenced.
+- When updating, `--reference` enables reference changes.
 - Updating a reference replaces the existing reference.
 - Removing a reference does not remove the record.
 - References do not copy data from the referenced record.

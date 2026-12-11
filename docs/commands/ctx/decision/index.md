@@ -20,7 +20,7 @@ Manage project decisions.
 
 - [create, c](./create/) - Create a new decision record.
 - [tags, k](./tags/) - Manage decision tags.
-- [update, u](./update/) - Update an existing project decision.
+- [update, u](./update/) - Update one or more existing project decisions.
 - [delete, d](./delete/) - Delete a decision.
 - [query, q](./query/) - Search decisions using filters and sorting.
 

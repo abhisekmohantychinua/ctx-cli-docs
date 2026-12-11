@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
-description: Update an existing log.
+description: Update one or more existing logs.
 ---
 
 # ctx log update
 
-Update an existing log.
+Update one or more existing logs.
 
 ## Update (`u`)
 
@@ -13,46 +13,56 @@ Update an existing log.
 
 | argument | required | description |
 | --- | --- | --- |
-| id | yes | Log identifier. |
+| id | yes | One or more log identifiers. |
 
 ### Options
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --tag | -k | | Log tag. |
-| --note | -n | | Log notes. |
+| --note | | | Log notes. |
+| --tag | | | Log tag (`NOTE`, `IDEA`, `ISSUE`, `ATTEMPT`). |
+| --timestamp | | | Log timestamp as an ISO-8601 instant. |
+| --reference | | | Enable reference updates. |
+| --session | -S | | Session reference identifier. Requires `--reference`. |
+| --task | -T | | Task reference identifier. Requires `--reference`. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
 
-### Subcommands
-
-- [reference, ref](./reference/) - Update a log reference.
-
 ## What it does
 
-Updates an existing log and returns its identifier.
+Updates one or more existing logs and prints the identifier of each updated log.
 
-You can update the log tag or note, or manage its reference through the `reference` subcommand.
+You can change the log note, tag, and timestamp, and you can change or remove its session or task reference.
 
 ## When to use it
 
-Use `ctx log update` when information recorded in an existing log needs to be corrected or changed.
+Use `ctx log update` when information recorded in an existing log needs to be corrected or changed, or when the same correction applies to several logs.
 
 This is a log management operation for adjusting existing context rather than recording a new log.
 
 ## How it works
 
-The command requires the identifier of an existing log.
+The command accepts one or more log identifiers. Every identifier and field value is validated before any log is saved.
 
-Only the fields provided to the command are updated. Fields that are not provided remain unchanged.
+Only the options you provide are applied. Fields that are not provided remain unchanged. `ctx log update` always sets `lastModifiedAt` to the current time.
 
-The tag and note can be provided with their respective options.
+`--note` is limited to **300 characters**. `--tag` accepts `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`. `--timestamp` accepts an ISO-8601 instant such as `2026-08-30T16:20:53Z`.
 
-The command also succeeds when no update option is provided and returns the identifier without changing the log.
+Reference changes happen only when `--reference` is provided:
 
-If the provided identifier does not match an existing log, the command reports an error and does not modify any log.
+- `--reference --task=t14` sets an explicit task reference.
+- `--reference --task` sets a reference to the active task.
+- `--reference --session=s2` sets an explicit session reference.
+- `--reference --session` sets a reference to the active session.
+- `--reference` alone removes the existing reference.
 
-Use the `reference` subcommand when the session or task reference of a log needs to be added, changed, or removed.
+`--session` and `--task` are mutually exclusive, and an explicit identifier must identify an existing record. Supplying `--session` or `--task` without `--reference` is rejected. Omitting `--reference` leaves the existing reference unchanged.
+
+If any identifier does not exist or any proposed reference is invalid, CTX changes nothing and reports every error grouped by log identifier.
+
+:::info
+The command returns `420` when one or more proposed updates fail validation. See [Exit Codes](../../../../exit-codes/) for the full list.
+:::
 
 ## Examples
 
@@ -72,6 +82,14 @@ ctx log update l4 --tag=ISSUE
 
 Changes the tag of log `l4` to `ISSUE`.
 
+### Correct the log timestamp
+
+```bash
+ctx log update l4 --timestamp=2026-08-30T16:20:53Z
+```
+
+Sets the timestamp of log `l4`.
+
 ### Update multiple fields
 
 ```bash
@@ -80,13 +98,37 @@ ctx log update l4 --tag=ATTEMPT --note="Retry strategy tested successfully."
 
 Updates both the tag and note of log `l4`.
 
-### Update a log reference
+### Reference a log to a task
 
 ```bash
-ctx log update l4 reference --task=t14
+ctx log update l4 --reference --task=t14
 ```
 
-Updates the reference of log `l4`.
+Associates log `l4` with task `t14`.
+
+### Reference a log to the active session
+
+```bash
+ctx log update l4 --reference --session
+```
+
+Associates log `l4` with the active session.
+
+### Remove the log reference
+
+```bash
+ctx log update l4 --reference
+```
+
+Removes the existing session or task reference from log `l4`.
+
+### Update several logs
+
+```bash
+ctx log update l3 l4 --tag=NOTE --reference --task=t14
+```
+
+Applies the same tag and task reference to logs `l3` and `l4`. Both logs are validated before either is saved.
 
 ### Update without changing fields
 
@@ -94,4 +136,4 @@ Updates the reference of log `l4`.
 ctx log update l4
 ```
 
-Runs the update operation without changing any log fields and returns the log identifier.
+Validates log `l4` and prints its identifier without changing its other fields.
