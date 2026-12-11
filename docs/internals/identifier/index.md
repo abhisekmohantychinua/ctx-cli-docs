@@ -98,7 +98,7 @@ When CTX successfully creates a record:
 
 ## Deletion and Identifiers
 
-Deleting a record does not cause its identifier to become available again. This keeps identifiers stable and avoids ambiguity when older references or exported records still contain the deleted identifier.
+Deleting one or more records does not cause their identifiers to become available again. This keeps identifiers stable and avoids ambiguity when older references or exported records still contain a deleted identifier.
 
 ## Identifier Limits
 

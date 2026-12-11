@@ -28,7 +28,7 @@ Manage project tasks.
 - [list, ls](./list/) - List all project tasks.
 - [tree](./tree/) - List project tasks as a tree.
 - [update, u](./update/) - Update one or more existing tasks.
-- [delete, d](./delete/) - Delete a task.
+- [delete, d](./delete/) - Delete tasks while preserving their subtasks.
 - [query, q](./query/) - Search tasks using filters and sorting.
 
 ## What it does

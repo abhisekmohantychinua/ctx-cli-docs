@@ -1,11 +1,11 @@
 ---
 sidebar_position: 4
-description: Delete a log.
+description: Delete one or more logs.
 ---
 
 # ctx log delete
 
-Delete a log.
+Delete one or more logs.
 
 ## Delete (`d`)
 
@@ -13,7 +13,7 @@ Delete a log.
 
 | argument | required | description |
 | --- | --- | --- |
-| id | yes | Log identifier. |
+| id | yes | One or more log identifiers. |
 
 ### Options
 
@@ -24,21 +24,25 @@ Delete a log.
 
 ## What it does
 
-Deletes the specified log from the project context and returns its identifier.
+Deletes one or more logs from the project context and prints the identifier of each deleted log.
 
 ## When to use it
 
-Use `ctx log delete` when a log should no longer be part of the project's context.
+Use `ctx log delete` when one or more logs should no longer be part of the project's context.
 
-This is a log management operation for removing an existing log when it is no longer needed or was recorded incorrectly.
+This is a log management operation for removing existing logs when they are no longer needed or were recorded incorrectly.
 
 ## How it works
 
-The command requires the identifier of an existing log.
+The command accepts one or more log identifiers. An identifier that appears more than once is processed once.
 
-When the specified log exists, CTX deletes it and prints its identifier.
+Every identifier is checked before anything is deleted. If any identifier does not refer to an existing log, CTX deletes nothing and reports the missing identifiers.
 
-If the provided identifier does not match an existing log, the command reports an error and does not modify any logs.
+When every selected log exists, CTX deletes them and prints each identifier on its own line.
+
+:::info
+The command returns `410` when any log does not exist. See [Exit Codes](../../../../exit-codes/) for the full list.
+:::
 
 ## Examples
 
@@ -49,3 +53,19 @@ ctx log delete l3
 ```
 
 Deletes log `l3` and prints its identifier.
+
+### Delete several logs
+
+```bash
+ctx log delete l3 l4
+```
+
+Deletes logs `l3` and `l4`, printing each identifier.
+
+### Delete a batch containing a missing log
+
+```bash
+ctx log delete l3 l99
+```
+
+Reports an error and deletes neither log when `l99` does not exist.

@@ -1,11 +1,11 @@
 ---
 sidebar_position: 4
-description: Delete an inactive session.
+description: Delete one or more inactive sessions.
 ---
 
 # ctx session delete
 
-Delete an inactive session.
+Delete one or more inactive sessions.
 
 ## Delete (`d`)
 
@@ -13,7 +13,7 @@ Delete an inactive session.
 
 | argument | required | description |
 | --- | --- | --- |
-| id | yes | Session identifier. |
+| id | yes | One or more session identifiers. |
 
 ### Options
 
@@ -24,23 +24,27 @@ Delete an inactive session.
 
 ## What it does
 
-Deletes an existing inactive session and returns the identifier of the deleted session.
+Deletes one or more inactive sessions and prints the identifier of each deleted session.
 
 ## When to use it
 
-Use `ctx session delete` when an existing session is no longer needed and should be removed from the project context.
+Use `ctx session delete` when one or more sessions are no longer needed and should be removed from the project context.
 
 This is a session management operation intended for special cases rather than the normal session workflow.
 
 ## How it works
 
-The command requires the identifier of the session to delete.
+The command accepts one or more session identifiers. An identifier that appears more than once is processed once.
 
-The specified session must be inactive. An active session cannot be deleted.
+Every identifier is checked before anything is deleted. If any identifier does not refer to an existing session, CTX deletes nothing and reports the missing identifiers.
 
-When the session identifier does not refer to an existing session, the command reports an error and does not modify any session.
+Every selected session must be inactive. If any selected session is active, CTX deletes nothing. End the active session before deleting it.
 
-When the session is inactive, CTX deletes it and prints its identifier.
+When every selected session exists and is inactive, CTX deletes them and prints each identifier on its own line.
+
+:::info
+The command returns `210` when any session does not exist and `230` when any selected session is active. See [Exit Codes](../../../../exit-codes/) for the full list.
+:::
 
 ## Examples
 
@@ -52,6 +56,14 @@ ctx session delete s4
 
 Deletes session `s4` and prints its identifier.
 
+### Delete several inactive sessions
+
+```bash
+ctx session delete s4 s5
+```
+
+Deletes sessions `s4` and `s5`, printing each identifier.
+
 ### Try to delete the active session
 
 ```bash
@@ -59,3 +71,11 @@ ctx session delete s5
 ```
 
 Reports an error when the specified session is currently active.
+
+### Delete a batch containing an active session
+
+```bash
+ctx session delete s4 s5
+```
+
+Reports an error and deletes neither `s4` nor `s5` when `s5` is active.
