@@ -43,7 +43,7 @@ Modify one or more existing sessions.
 
 ### [ctx session delete](./ctx/session/delete/)
 
-Delete an inactive session.
+Delete inactive sessions.
 
 ### [ctx session query](./ctx/session/query/)
 
@@ -97,7 +97,7 @@ Modify one or more existing tasks.
 
 ### [ctx task delete](./ctx/task/delete/)
 
-Delete a task while preserving its subtasks.
+Delete tasks while preserving their subtasks.
 
 ### [ctx task query](./ctx/task/query/)
 
@@ -143,7 +143,7 @@ Modify one or more existing logs, including their references.
 
 ### [ctx log delete](./ctx/log/delete/)
 
-Delete an existing log.
+Delete logs.
 
 ### [ctx log query](./ctx/log/query/)
 
@@ -177,7 +177,7 @@ Modify one or more existing decisions, including their references.
 
 ### [ctx decision delete](./ctx/decision/delete/)
 
-Delete an existing decision.
+Delete decisions.
 
 ### [ctx decision query](./ctx/decision/query/)
 

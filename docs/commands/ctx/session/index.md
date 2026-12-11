@@ -22,7 +22,7 @@ Manage project sessions.
 - [start, st](./start/) - Start a new project session.
 - [end, e](./end/) - End the active session.
 - [update, u](./update/) - Update one or more existing sessions.
-- [delete, d](./delete/) - Delete an inactive session.
+- [delete, d](./delete/) - Delete inactive sessions.
 - [query, q](./query/) - Search sessions using filters and sorting.
 
 ## What it does
