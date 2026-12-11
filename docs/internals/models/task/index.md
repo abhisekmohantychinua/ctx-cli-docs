@@ -27,8 +27,11 @@ These representations serve different purposes. A task contains its own informat
 | description | String | No | Additional context describing the work. |
 | status | Enum | Yes | Current execution state of the task. |
 | subtasks | List\<[TaskReference](#task-reference)> | Yes | References to child tasks. |
-| createdAt | Date | Yes | Timestamp at which the task was created. |
+| createdAt | Date | Yes | Timestamp at which the task record was created. |
+| startedAt | Date | No | Timestamp at which the task entered `IN_PROGRESS`. |
+| blockedAt | Date | No | Timestamp at which the task entered `BLOCKED`. |
 | completedAt | Date | No | Timestamp at which the task was completed. |
+| lastModifiedAt | Date | Yes | Timestamp at which the task record was last modified. |
 | blockReason | String | No | Reason the task is blocked. |
 
 :::note
@@ -79,18 +82,39 @@ The complete task is stored as a task record. Subtasks are not stored as complet
 
 #### createdAt
 
-- `createdAt` records when the task was created.
-- The value is always present and remains unchanged after creation.
+- `createdAt` is an audit field that records when the task record was created.
+- It is separate from `startedAt`, which records when work on the task began.
+- It can be corrected with `ctx task update --created-at`, and cleared with `--created-at=null`.
+
+#### startedAt
+
+- `startedAt` records when the task entered `IN_PROGRESS`.
+- The value is set by lifecycle commands such as `ctx task start` and `ctx task add`, not by `ctx task update`.
+- It is required for an `IN_PROGRESS` or `COMPLETED` task and remains `null` for a `PENDING` task.
+
+#### blockedAt
+
+- `blockedAt` records when the task entered `BLOCKED`.
+- The value is set by `ctx task block` and cleared when the task leaves the blocked state.
+- It is required for a `BLOCKED` task and remains `null` for any other status.
 
 #### completedAt
 
 - `completedAt` records when the task reaches `COMPLETED`.
 - The field remains `null` while the task has not been completed.
+- It can be corrected with `ctx task update --completed-at`, and cleared with `--completed-at=null`.
+
+#### lastModifiedAt
+
+- `lastModifiedAt` is an audit field that records when the task record was last changed.
+- CTX updates it automatically whenever the task or its relationships change.
+- It is never set directly by the user.
 
 #### blockReason
 
 - `blockReason` explains why a task is currently blocked.
 - The field is populated when the task is `BLOCKED` and remains `null` when the task is not blocked.
+- It can be changed with `ctx task update --block-reason`, and cleared with `--block-reason=null`.
 
 ## Task Reference
 
@@ -110,17 +134,18 @@ A **ResolvedTask** is the representation used when a task reference has been res
 
 ### Fields
 
-| Field         | Description                                                                            |
-| ------------- | -------------------------------------------------------------------------------------- |
-| id            | Unique identifier for the task.                                                        |
-| schemaVersion | Major CTX version of the task's data schema.                                           |
-| task          | Short description identifying the work.                                                |
-| description   | Additional context about the work.                                                     |
-| status        | Current execution state of the task: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`. |
-| subtasks      | Resolved child tasks represented as a list of `ResolvedTask`.                          |
-| createdAt     | Timestamp at which the task was created.                                               |
-| completedAt   | Timestamp at which the task was completed. Stays `null` while not completed.           |
-| blockReason   | Reason the task is currently blocked. Stays `null` while not blocked.                  |
+| Field       | Description                                                                            |
+| ----------- | -------------------------------------------------------------------------------------- |
+| id          | Unique identifier for the task.                                                        |
+| task        | Short description identifying the work.                                                |
+| description | Additional context about the work.                                                     |
+| status      | Current execution state of the task: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`. |
+| subtasks    | Resolved child tasks represented as a list of `ResolvedTask`.                          |
+| createdAt   | Timestamp at which the task was created.                                               |
+| startedAt   | Timestamp at which the task entered `IN_PROGRESS`. Stays `null` while pending.          |
+| blockedAt   | Timestamp at which the task entered `BLOCKED`. Stays `null` when not blocked.           |
+| completedAt | Timestamp at which the task was completed. Stays `null` while not completed.           |
+| blockReason | Reason the task is currently blocked. Stays `null` while not blocked.                  |
 
 The stored task relationships therefore remain lightweight, while the resolved representation provides the information required by the operation being performed.
 

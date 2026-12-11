@@ -20,7 +20,7 @@ Manage project logs.
 
 - [add, a](./add/) - Add a new log.
 - [list, ls](./list/) - List recent logs.
-- [update, u](./update/) - Update an existing log.
+- [update, u](./update/) - Update one or more existing logs.
 - [delete, d](./delete/) - Delete a log.
 - [query, q](./query/) - Search logs using filters and sorting.
 

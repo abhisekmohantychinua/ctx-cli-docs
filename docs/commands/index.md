@@ -39,7 +39,7 @@ End the active project session.
 
 ### [ctx session update](./ctx/session/update/)
 
-Modify an existing session.
+Modify one or more existing sessions.
 
 ### [ctx session delete](./ctx/session/delete/)
 
@@ -93,7 +93,7 @@ View project tasks as a hierarchy.
 
 ### [ctx task update](./ctx/task/update/)
 
-Modify an existing task.
+Modify one or more existing tasks.
 
 ### [ctx task delete](./ctx/task/delete/)
 
@@ -139,11 +139,7 @@ Record an idea with the shorter `ctx idea "..."` command.
 
 ### [ctx log update](./ctx/log/update/)
 
-Modify an existing log or manage its reference.
-
-### [ctx log update reference](./ctx/log/update/reference/)
-
-Change or remove the session or task reference associated with a log.
+Modify one or more existing logs, including their references.
 
 ### [ctx log delete](./ctx/log/delete/)
 
@@ -177,11 +173,7 @@ Remove one or more tags from a decision.
 
 ### [ctx decision update](./ctx/decision/update/)
 
-Modify an existing decision or manage its reference.
-
-### [ctx decision update reference](./ctx/decision/update/reference/)
-
-Change or remove the session or task reference associated with a decision.
+Modify one or more existing decisions, including their references.
 
 ### [ctx decision delete](./ctx/decision/delete/)
 

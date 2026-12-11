@@ -13,7 +13,7 @@ Search decisions using filters and sorting.
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --field | -f | | Field used for filtering. Available fields: id, topic, reasoning, timestamp, tags, referenceType, referenceIdentifier. Defaults to `topic`. |
+| --field | -f | | Field used for filtering. Available fields: id, topic, reasoning, timestamp, tags, createdAt, lastModifiedAt, referenceType, referenceIdentifier. Defaults to `topic`. |
 | --expression | -x | Yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `timestamp`. |
 | --sort | | | Sort direction (`ASC` or `DESC`). |
@@ -39,7 +39,7 @@ It is useful when you need to locate a decision by its identifier, topic, reason
 
 The command requires a filter expression and uses `topic` as the default field when no field is specified.
 
-The available filter fields are `id`, `topic`, `reasoning`, `timestamp`, `tags`, `referenceType`, and `referenceIdentifier`.
+The available filter fields are `id`, `topic`, `reasoning`, `timestamp`, `tags`, `createdAt`, `lastModifiedAt`, `referenceType`, and `referenceIdentifier`.
 
 Results are sorted by `timestamp` by default. A different sort field and direction can be selected when needed.
 

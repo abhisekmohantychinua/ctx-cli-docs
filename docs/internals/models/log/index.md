@@ -16,6 +16,8 @@ The log data model contains the information CTX uses to describe the event, reco
 | schemaVersion | String | Yes | Major CTX version of the log's data schema. |
 | note | String | Yes | The content of the log. |
 | timestamp | Date | Yes | Timestamp at which the log was recorded. |
+| createdAt | Date | Yes | Timestamp at which the log record was created. |
+| lastModifiedAt | Date | Yes | Timestamp at which the log record was last modified. |
 | tag | Enum | Yes | Classification of the log. |
 | referenceType | Enum | No | Type of execution record referenced by the log. |
 | referenceIdentifier | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
@@ -41,8 +43,21 @@ The log data model contains the information CTX uses to describe the event, reco
 
 ### timestamp
 
-- `timestamp` records when the log was created.
+- `timestamp` records when the event described by the log happened.
 - The value is stored as UTC and is used to preserve the chronological order of project execution.
+- It can be corrected with `ctx log update --timestamp`.
+
+### createdAt
+
+- `createdAt` is an audit field that records when the log record was created.
+- It is set once when the record is created and is not changed by log updates.
+- It is separate from `timestamp`, which records when the event happened.
+
+### lastModifiedAt
+
+- `lastModifiedAt` is an audit field that records when the log record was last changed.
+- CTX updates it automatically whenever a log is updated.
+- It is never set directly by the user.
 
 ### tag
 
@@ -74,3 +89,4 @@ The log data model contains the information CTX uses to describe the event, reco
 
 - `referenceIdentifier` identifies the specific session or task referenced by the log.
 - It is used together with `referenceType` to indicate which record the log is associated with.
+- The reference can be changed or removed with `ctx log update --reference`.

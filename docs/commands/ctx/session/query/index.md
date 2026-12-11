@@ -13,7 +13,7 @@ Search sessions using filters and sorting.
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --field | -f | | Field used for filtering. Available fields: id, status, createdAt, endedAt, notes. Defaults to `status`. |
+| --field | -f | | Field used for filtering. Available fields: id, status, startedAt, endedAt, createdAt, lastModifiedAt, notes. Defaults to `status`. |
 | --expression | -x | yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `createdAt`. |
 | --sort | | | Sort direction (`ASC` or `DESC`). |
@@ -33,13 +33,13 @@ The search can be performed against a specific session field and can be further 
 
 Use `ctx session query` when you need to find sessions across the project's session history rather than view only the active or most recent session.
 
-It is useful when you know something about the session you are looking for, such as its identifier, status, notes, or when it was created or ended.
+It is useful when you know something about the session you are looking for, such as its identifier, status, notes, or when it started, ended, was created, or was last modified.
 
 ## How it works
 
 The command filters sessions using a field and an expression.
 
-The available fields are `id`, `status`, `createdAt`, `endedAt`, and `notes`. When no field is specified, `status` is used.
+The available fields are `id`, `status`, `startedAt`, `endedAt`, `createdAt`, `lastModifiedAt`, and `notes`. When no field is specified, `status` is used.
 
 Results are sorted by `createdAt` by default. You can choose another field and sort direction when needed.
 

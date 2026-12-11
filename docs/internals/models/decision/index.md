@@ -18,6 +18,8 @@ The decision data model contains the information CTX uses to identify the decisi
 | reasoning | String | No | Explanation of the decision and the reasoning behind it. |
 | tags | List of String | No | Optional collection of tags used to classify the decision. |
 | timestamp | Date | Yes | Timestamp at which the decision was recorded. |
+| createdAt | Date | Yes | Timestamp at which the decision record was created. |
+| lastModifiedAt | Date | Yes | Timestamp at which the decision record was last modified. |
 | referenceType | Enum | No | Type of execution record referenced by the decision. |
 | referenceIdentifier | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
 
@@ -50,12 +52,26 @@ The decision data model contains the information CTX uses to identify the decisi
 
 - `tags` is an optional collection of strings used to classify the decision.
 - Tags do not change the decision. They provide additional context for organization and retrieval.
+- Tags are managed with `ctx decision tags add` and `ctx decision tags remove`. `ctx decision update` does not change them.
 
 ### timestamp
 
-- `timestamp` records when the decision was created.
+- `timestamp` records when the decision was made.
 - The value is stored as UTC.
 - The timestamp represents when the decision entered the project execution history.
+- It can be corrected with `ctx decision update --timestamp`.
+
+### createdAt
+
+- `createdAt` is an audit field that records when the decision record was created.
+- It is set once when the record is created and is not changed by decision updates.
+- It is separate from `timestamp`, which records when the decision was made.
+
+### lastModifiedAt
+
+- `lastModifiedAt` is an audit field that records when the decision record was last changed.
+- CTX updates it automatically whenever a decision is updated.
+- It is never set directly by the user.
 
 ### referenceType
 
@@ -73,3 +89,4 @@ The decision data model contains the information CTX uses to identify the decisi
 
 - `referenceIdentifier` identifies the specific session or task referenced by the decision.
 - It is used together with `referenceType` to indicate which record the decision is associated with.
+- The reference can be changed or removed with `ctx decision update --reference`.

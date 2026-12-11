@@ -81,6 +81,8 @@ Do not create tasks, start or end sessions, change task state, or alter CTX reco
 
 When managing task state, prefer the lifecycle commands: `ctx task start`, `ctx task block`, and `ctx task done`. Use direct update or deletion only for correction and with clear intent. Deletion is destructive: deleting a task moves its subtasks to the root and removes references to it; deleting logs, decisions, or sessions removes project history. Ask before destructive operations unless the user has specifically requested the exact change.
 
+Update commands accept one or more identifiers and use full option names rather than field shorthands. Every selected record is validated before anything is saved; if any record fails, the whole batch is rejected and the errors are reported per identifier. To change a log or decision reference, use `--reference` with `--task` or `--session`, or use `--reference` alone to remove it. Omitting `--reference` leaves an existing reference unchanged. For timestamps, provide ISO-8601 instants, and use `null` only where the command documents a clearable field.
+
 ## Common workflows
 
 For a user-authorized working session:
@@ -110,6 +112,6 @@ ctx log add ISSUE "Sandbox access is required to reproduce the timeout." --task=
 
 Use `--output` (`-o`) to choose how records are presented: `default` is for quick human inspection, `verbose` shows fuller record details, `short` scans compactly, `json` supports programs, and `pretty-json` makes structured output readable.
 
-Check CTX command failures before continuing. Exit code `0` means success; `2` means invalid command input; `1` is an unspecified business error; `100`–`999` identify stable known conditions. In particular, `103` means no project context, `200` an active session already exists, `201` no active session exists, `310` a task was not found, `360` another task is already in progress, and `363` a task is blocked. Use the error message and exit code to choose a safe next step instead of parsing or ignoring a failure.
+Check CTX command failures before continuing. Exit code `0` means success; `2` means invalid command input; `1` is an unspecified business error; `100`–`999` identify stable known conditions. In particular, `103` means no project context, `200` an active session already exists, `201` no active session exists, `202` an update would leave multiple sessions active, `220`/`320`/`420`/`520` a session/task/log/decision update failed validation, `310` a task was not found, `360` another task is already in progress, and `363` a task is blocked. Use the error message and exit code to choose a safe next step instead of parsing or ignoring a failure.
 
 CTX complements Git, issue trackers, notes, and AI tools. It should preserve the execution context around the code so future work can begin from what is known rather than from a reconstructed history.

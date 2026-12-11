@@ -27,7 +27,7 @@ Manage project tasks.
 - [move, mv](./move/) - Move a task to the root or another task.
 - [list, ls](./list/) - List all project tasks.
 - [tree](./tree/) - List project tasks as a tree.
-- [update, u](./update/) - Update an existing task.
+- [update, u](./update/) - Update one or more existing tasks.
 - [delete, d](./delete/) - Delete a task.
 - [query, q](./query/) - Search tasks using filters and sorting.
 

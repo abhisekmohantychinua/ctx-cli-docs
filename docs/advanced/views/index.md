@@ -54,6 +54,7 @@ Working on MultiStack CLI
 Task         Implement User Management
 Status       IN PROGRESS
 Created      30 Aug 2026 03:55:17 PM IST
+Started      30 Aug 2026 03:56:02 PM IST
 
 Description
 Implement user registration, login, profile management, and basic user administration features.
@@ -105,6 +106,7 @@ ID           t8
 Task         Implement User Management
 Status       IN PROGRESS
 Created      30 Aug 2026 03:55:17 PM IST
+Started      30 Aug 2026 03:56:02 PM IST
 
 Description
 Implement user registration, login, profile management, and basic user administration features.
@@ -181,25 +183,25 @@ It is used when `--output=json` (`-o json`) is provided.
 ### Session
 
 ```json
-{"createdAt":"2026-08-29T16:13:16.711Z","endedAt":"2026-08-29T17:43:34.200Z","id":"s1","schemaVersion":"1","notes":"Working on MultiStack CLI","status":"INACTIVE"}
+{"createdAt":"2026-08-29T16:13:16.711Z","endedAt":"2026-08-29T17:43:34.200Z","id":"s1","lastModifiedAt":"2026-08-29T17:43:34.200Z","notes":"Working on MultiStack CLI","schemaVersion":"1","startedAt":"2026-08-29T16:13:16.711Z","status":"INACTIVE"}
 ```
 
 ### Task
 
 ```json
-{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:25:17.383Z","description":"Implement user registration, login, profile management, and basic user administration features.","id":"t8","schemaVersion":"1","status":"IN_PROGRESS","subtasks":[],"task":"Implement User Management"}
+{"blockReason":null,"blockedAt":null,"completedAt":null,"createdAt":"2026-08-30T10:25:17.383Z","description":"Implement user registration, login, profile management, and basic user administration features.","id":"t8","lastModifiedAt":"2026-08-30T10:25:17.383Z","schemaVersion":"1","startedAt":"2026-08-30T10:25:17.383Z","status":"IN_PROGRESS","subtasks":[],"task":"Implement User Management"}
 ```
 
 ### Log
 
 ```json
-{"id":"l1","schemaVersion":"1","note":"Google oauth2 has incorrect origin.","referenceIdentifier":null,"referenceType":null,"tag":"ISSUE","timestamp":"2026-08-30T16:20:53.884Z"}
+{"createdAt":"2026-08-30T16:20:53.884Z","id":"l1","lastModifiedAt":"2026-08-30T16:20:53.884Z","note":"Google oauth2 has incorrect origin.","referenceIdentifier":null,"referenceType":null,"schemaVersion":"1","tag":"ISSUE","timestamp":"2026-08-30T16:20:53.884Z"}
 ```
 
 ### Decision
 
 ```json
-{"id":"d1","schemaVersion":"1","reasoning":"PostgreSQL provides strong relational integrity and transaction support, which fits our application requirements.","referenceIdentifier":null,"referenceType":null,"tags":["database","architecture","backend"],"timestamp":"2026-08-30T16:23:36.600Z","topic":"Use PostgreSQL for the application database"}
+{"createdAt":"2026-08-30T16:23:36.600Z","id":"d1","lastModifiedAt":"2026-08-30T16:23:36.600Z","reasoning":"PostgreSQL provides strong relational integrity and transaction support, which fits our application requirements.","referenceIdentifier":null,"referenceType":null,"schemaVersion":"1","tags":["database","architecture","backend"],"timestamp":"2026-08-30T16:23:36.600Z","topic":"Use PostgreSQL for the application database"}
 ```
 
 ## Pretty JSON View
@@ -222,8 +224,10 @@ It is used when `--output=pretty-json` (`-o pretty-json`) is provided.
   "createdAt" : "2026-08-29T16:13:16.711Z",
   "endedAt" : "2026-08-29T17:43:34.200Z",
   "id" : "s1",
-  "schemaVersion" : "1",
+  "lastModifiedAt" : "2026-08-29T17:43:34.200Z",
   "notes" : "Working on MultiStack CLI",
+  "schemaVersion" : "1",
+  "startedAt" : "2026-08-29T16:13:16.711Z",
   "status" : "INACTIVE"
 }
 ```
@@ -233,11 +237,14 @@ It is used when `--output=pretty-json` (`-o pretty-json`) is provided.
 ```json
 {
   "blockReason" : null,
+  "blockedAt" : null,
   "completedAt" : null,
   "createdAt" : "2026-08-30T10:25:17.383Z",
   "description" : "Implement user registration, login, profile management, and basic user administration features.",
   "id" : "t8",
+  "lastModifiedAt" : "2026-08-30T10:25:17.383Z",
   "schemaVersion" : "1",
+  "startedAt" : "2026-08-30T10:25:17.383Z",
   "status" : "IN_PROGRESS",
   "subtasks" : [ ],
   "task" : "Implement User Management"
@@ -248,11 +255,13 @@ It is used when `--output=pretty-json` (`-o pretty-json`) is provided.
 
 ```json
 {
+  "createdAt" : "2026-08-30T16:20:53.884Z",
   "id" : "l1",
-  "schemaVersion" : "1",
+  "lastModifiedAt" : "2026-08-30T16:20:53.884Z",
   "note" : "Google oauth2 has incorrect origin.",
   "referenceIdentifier" : null,
   "referenceType" : null,
+  "schemaVersion" : "1",
   "tag" : "ISSUE",
   "timestamp" : "2026-08-30T16:20:53.884Z"
 }
@@ -262,14 +271,16 @@ It is used when `--output=pretty-json` (`-o pretty-json`) is provided.
 
 ```json
 {
-    "id" : "d1",
-    "schemaVersion" : "1",
-    "reasoning" : "PostgreSQL provides strong relational integrity and transaction support, which fits our application requirements.",
-    "referenceIdentifier" : null,
-    "referenceType" : null,
-    "tags" : [ "database", "architecture", "backend" ],
-    "timestamp" : "2026-08-30T16:23:36.600Z",
-    "topic" : "Use PostgreSQL for the application database"
+  "createdAt" : "2026-08-30T16:23:36.600Z",
+  "id" : "d1",
+  "lastModifiedAt" : "2026-08-30T16:23:36.600Z",
+  "reasoning" : "PostgreSQL provides strong relational integrity and transaction support, which fits our application requirements.",
+  "referenceIdentifier" : null,
+  "referenceType" : null,
+  "schemaVersion" : "1",
+  "tags" : [ "database", "architecture", "backend" ],
+  "timestamp" : "2026-08-30T16:23:36.600Z",
+  "topic" : "Use PostgreSQL for the application database"
 }
 ```
 
@@ -382,7 +393,7 @@ Applies the short record view to each matching record. Use `--output=short` when
 ### JSON
 
 ```json
-{"elements":[{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:26:14.933Z","description":null,"id":"t13","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Configure Production Deployment"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:26:01.266Z","description":null,"id":"t12","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Run Integration Tests"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:25:38.633Z","description":null,"id":"t10","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Implement Notifications"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:25:01.466Z","description":null,"id":"t7","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Define Authentication Strategy"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:24:17.701Z","description":null,"id":"t4","schemaVersion":"1","status":"PENDING","subtasks":[{"blockReason":"Waiting for integration test environment","completedAt":null,"createdAt":"2026-08-30T10:25:45.333Z","description":null,"id":"t11","schemaVersion":"1","status":"BLOCKED","subtasks":[],"task":"Write Unit Tests"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:26:01.266Z","description":null,"id":"t12","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Run Integration Tests"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:26:14.933Z","description":null,"id":"t13","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Configure Production Deployment"}],"task":"Testing and Deployment"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:24:05.466Z","description":null,"id":"t3","schemaVersion":"1","status":"PENDING","subtasks":[{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:25:17.383Z","description":"Implement user registration, login, profile management, and basic user administration features.","id":"t8","schemaVersion":"1","status":"IN_PROGRESS","subtasks":[],"task":"Implement User Management"},{"blockReason":null,"completedAt":"2026-08-30T10:29:06.213Z","createdAt":"2026-08-30T10:25:29.684Z","description":null,"id":"t9","schemaVersion":"1","status":"COMPLETED","subtasks":[],"task":"Implement Task Management"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:25:38.633Z","description":null,"id":"t10","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Implement Notifications"}],"task":"Implement Core Features"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:23:51.732Z","description":null,"id":"t2","schemaVersion":"1","status":"PENDING","subtasks":[{"blockReason":null,"completedAt":"2026-08-30T10:29:04.684Z","createdAt":"2026-08-30T10:24:39.932Z","description":null,"id":"t5","schemaVersion":"1","status":"COMPLETED","subtasks":[],"task":"Design Database Schema"},{"blockReason":null,"completedAt":"2026-08-30T10:29:04.733Z","createdAt":"2026-08-30T10:24:50.466Z","description":null,"id":"t6","schemaVersion":"1","status":"COMPLETED","subtasks":[],"task":"Design API Structure"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:25:01.466Z","description":null,"id":"t7","schemaVersion":"1","status":"PENDING","subtasks":[],"task":"Define Authentication Strategy"}],"task":"Design System Architecture"},{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:23:38.265Z","description":null,"id":"t1","schemaVersion":"1","status":"PENDING","subtasks":[{"blockReason":null,"completedAt":null,"createdAt":"2026-08-30T10:23:51.732Z","description":null,"id":"t2","schemaVersion":"1","status":"PENDING","subtasks":{"elements":[{"blockReason":null,"completedAt":"2026-08-30T10:29:06.213Z","createdAt":"2026-08-30T10:25:29.684Z","description":null,"id":"t9","schemaVersion":"1","status":"COMPLETED","subtasks":[],"task":"Implement Task Management"},{"blockReason":null,"completedAt":"2026-08-30T10:29:04.733Z","createdAt":"2026-08-30T10:24:50.466Z","description":null,"id":"t6","schemaVersion":"1","status":"COMPLETED","subtasks":[],"task":"Design API Structure"},{"blockReason":null,"completedAt":"2026-08-30T10:29:04.684Z","createdAt":"2026-08-30T10:24:39.932Z","description":null,"id":"t5","schemaVersion":"1","status":"COMPLETED","subtasks":[],"task":"Design Database Schema"}],"metadata":{"field":"status","page":{"number":1,"size":10,"totalElements":3,"totalPages":1},"sort":{"direction":"DESC","field":"createdAt"},"value":"equals:COMPLETED"}}  
+{"elements":[{"blockReason":null,"blockedAt":null,"completedAt":"2026-08-30T10:29:06.213Z","createdAt":"2026-08-30T10:25:29.684Z","description":null,"id":"t9","lastModifiedAt":"2026-08-30T10:29:06.213Z","schemaVersion":"1","startedAt":"2026-08-30T10:25:29.684Z","status":"COMPLETED","subtasks":[],"task":"Implement Task Management"},{"blockReason":null,"blockedAt":null,"completedAt":"2026-08-30T10:29:04.733Z","createdAt":"2026-08-30T10:24:50.466Z","description":null,"id":"t6","lastModifiedAt":"2026-08-30T10:29:04.733Z","schemaVersion":"1","startedAt":"2026-08-30T10:24:50.466Z","status":"COMPLETED","subtasks":[],"task":"Design API Structure"},{"blockReason":null,"blockedAt":null,"completedAt":"2026-08-30T10:29:04.684Z","createdAt":"2026-08-30T10:24:39.932Z","description":null,"id":"t5","lastModifiedAt":"2026-08-30T10:29:04.684Z","schemaVersion":"1","startedAt":"2026-08-30T10:24:39.932Z","status":"COMPLETED","subtasks":[],"task":"Design Database Schema"}],"metadata":{"field":"status","page":{"number":1,"size":10,"totalElements":3,"totalPages":1},"sort":{"direction":"DESC","field":"createdAt"},"value":"equals:COMPLETED"}}
 ```
 
 ### Pretty JSON
@@ -391,31 +402,40 @@ Applies the short record view to each matching record. Use `--output=short` when
 {
   "elements" : [ {
     "blockReason" : null,
+    "blockedAt" : null,
     "completedAt" : "2026-08-30T10:29:06.213Z",
     "createdAt" : "2026-08-30T10:25:29.684Z",
     "description" : null,
     "id" : "t9",
+    "lastModifiedAt" : "2026-08-30T10:29:06.213Z",
     "schemaVersion" : "1",
+    "startedAt" : "2026-08-30T10:25:29.684Z",
     "status" : "COMPLETED",
     "subtasks" : [ ],
     "task" : "Implement Task Management"
   }, {
     "blockReason" : null,
+    "blockedAt" : null,
     "completedAt" : "2026-08-30T10:29:04.733Z",
     "createdAt" : "2026-08-30T10:24:50.466Z",
     "description" : null,
     "id" : "t6",
+    "lastModifiedAt" : "2026-08-30T10:29:04.733Z",
     "schemaVersion" : "1",
+    "startedAt" : "2026-08-30T10:24:50.466Z",
     "status" : "COMPLETED",
     "subtasks" : [ ],
     "task" : "Design API Structure"
   }, {
     "blockReason" : null,
+    "blockedAt" : null,
     "completedAt" : "2026-08-30T10:29:04.684Z",
     "createdAt" : "2026-08-30T10:24:39.932Z",
     "description" : null,
     "id" : "t5",
+    "lastModifiedAt" : "2026-08-30T10:29:04.684Z",
     "schemaVersion" : "1",
+    "startedAt" : "2026-08-30T10:24:39.932Z",
     "status" : "COMPLETED",
     "subtasks" : [ ],
     "task" : "Design Database Schema"

@@ -13,7 +13,7 @@ Search tasks using filters and sorting.
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --field | -f | | Field used for filtering. Available fields: id, task, description, status, createdAt, completedAt, blockReason. Defaults to `status`. |
+| --field | -f | | Field used for filtering. Available fields: id, task, description, status, createdAt, completedAt, lastModifiedAt, blockReason. Defaults to `status`. |
 | --expression | -x | Yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `createdAt`. |
 | --sort | | | Sort direction (`ASC` or `DESC`). |
@@ -33,13 +33,13 @@ The search can be performed against a specific task field and can be further con
 
 Use `ctx task query` when you need to find tasks across the project's task history instead of viewing only the task currently in progress or the most recently completed task.
 
-It is useful when you need to locate a task by its identifier, name, status, description, block reason, or when it was created or completed.
+It is useful when you need to locate a task by its identifier, name, status, description, block reason, or when it was created, completed, or last modified.
 
 ## How it works
 
 The command filters tasks using a field and an expression.
 
-The available fields are `id`, `task`, `description`, `status`, `createdAt`, `completedAt`, and `blockReason`. When no field is specified, `status` is used.
+The available fields are `id`, `task`, `description`, `status`, `createdAt`, `completedAt`, `lastModifiedAt`, and `blockReason`. When no field is specified, `status` is used.
 
 Results are sorted by `createdAt` by default. You can choose another field and sort direction when needed.
 
