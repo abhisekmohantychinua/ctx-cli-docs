@@ -17,9 +17,9 @@ The decision data model contains the information CTX uses to identify the decisi
 | topic | String | Yes | Subject or area to which the decision relates. |
 | reasoning | String | No | Explanation of the decision and the reasoning behind it. |
 | tags | List of String | No | Optional collection of tags used to classify the decision. |
-| timestamp | Date | Yes | Timestamp at which the decision was recorded. |
-| createdAt | Date | Yes | Timestamp at which the decision record was created. |
-| lastModifiedAt | Date | Yes | Timestamp at which the decision record was last modified. |
+| timestamp | Instant | Yes | Timestamp at which the decision was recorded. |
+| createdAt | Instant | Yes | Timestamp at which the decision record was created. |
+| lastModifiedAt | Instant | Yes | Timestamp at which the decision record was last modified. |
 | referenceType | Enum | No | Type of execution record referenced by the decision. |
 | referenceIdentifier | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |
 

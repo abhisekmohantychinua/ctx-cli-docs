@@ -15,9 +15,9 @@ The log data model contains the information CTX uses to describe the event, reco
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the log. |
 | schemaVersion | String | Yes | Major CTX version of the log's data schema. |
 | note | String | Yes | The content of the log. |
-| timestamp | Date | Yes | Timestamp at which the log was recorded. |
-| createdAt | Date | Yes | Timestamp at which the log record was created. |
-| lastModifiedAt | Date | Yes | Timestamp at which the log record was last modified. |
+| timestamp | Instant | Yes | Timestamp at which the log was recorded. |
+| createdAt | Instant | Yes | Timestamp at which the log record was created. |
+| lastModifiedAt | Instant | Yes | Timestamp at which the log record was last modified. |
 | tag | Enum | Yes | Classification of the log. |
 | referenceType | Enum | No | Type of execution record referenced by the log. |
 | referenceIdentifier | [Identifier](../../identifier/) | No | Identifier of the referenced session or task. |

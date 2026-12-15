@@ -14,11 +14,11 @@ The session data model contains the information CTX uses to identify the session
 | --- | --- | --- | --- |
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the session. |
 | schemaVersion | String | Yes | Major CTX version of the session's data schema. |
-| startedAt | Date | Yes | Timestamp at which the session started. |
-| endedAt | Date | No | Timestamp at which the session ended. `null` while the session is active. |
+| startedAt | Instant | Yes | Timestamp at which the session started. |
+| endedAt | Instant | No | Timestamp at which the session ended. `null` while the session is active. |
 | notes | String | No | Short notes describing the purpose or context of the session. |
-| createdAt | Date | Yes | Timestamp at which the session record was created. |
-| lastModifiedAt | Date | Yes | Timestamp at which the session record was last modified. |
+| createdAt | Instant | Yes | Timestamp at which the session record was created. |
+| lastModifiedAt | Instant | Yes | Timestamp at which the session record was last modified. |
 | status | Enum | Yes | Current state of the session: `ACTIVE` or `INACTIVE`. |
 
 ## Field Details

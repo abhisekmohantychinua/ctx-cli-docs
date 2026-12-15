@@ -27,11 +27,11 @@ These representations serve different purposes. A task contains its own informat
 | description | String | No | Additional context describing the work. |
 | status | Enum | Yes | Current execution state of the task. |
 | subtasks | List\<[TaskReference](#task-reference)> | Yes | References to child tasks. |
-| createdAt | Date | Yes | Timestamp at which the task record was created. |
-| startedAt | Date | No | Timestamp at which the task entered `IN_PROGRESS`. |
-| blockedAt | Date | No | Timestamp at which the task entered `BLOCKED`. |
-| completedAt | Date | No | Timestamp at which the task was completed. |
-| lastModifiedAt | Date | Yes | Timestamp at which the task record was last modified. |
+| createdAt | Instant | Yes | Timestamp at which the task record was created. |
+| startedAt | Instant | No | Timestamp at which the task entered `IN_PROGRESS`. |
+| blockedAt | Instant | No | Timestamp at which the task entered `BLOCKED`. |
+| completedAt | Instant | No | Timestamp at which the task was completed. |
+| lastModifiedAt | Instant | Yes | Timestamp at which the task record was last modified. |
 | blockReason | String | No | Reason the task is blocked. |
 
 :::note
