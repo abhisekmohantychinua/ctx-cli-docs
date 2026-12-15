@@ -20,7 +20,7 @@ Update one or more existing logs.
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
 | --note | | | Log notes. |
-| --tag | | | Log tag (`NOTE`, `IDEA`, `ISSUE`, `ATTEMPT`). |
+| --tag | | | Log tag (`NOTE`, `IDEA`, `ISSUE`, `ATTEMPT`; case-insensitive). |
 | --timestamp | | | Log timestamp as an ISO-8601 instant. |
 | --reference | | | Enable reference updates. |
 | --session | -S | | Session reference identifier. Requires `--reference`. |
@@ -46,7 +46,7 @@ The command accepts one or more log identifiers. Every identifier and field valu
 
 Only the options you provide are applied. Fields that are not provided remain unchanged. `ctx log update` always sets `lastModifiedAt` to the current time.
 
-`--note` is limited to **300 characters**. `--tag` accepts `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`. `--timestamp` accepts an ISO-8601 instant such as `2026-08-30T16:20:53Z`.
+`--note` is limited to **300 characters**. `--tag` accepts `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`; tag values are case-insensitive and are stored in uppercase. `--timestamp` accepts an ISO-8601 instant such as `2026-08-30T16:20:53Z`.
 
 Reference changes happen only when `--reference` is provided:
 

@@ -19,7 +19,7 @@ CTX provides five general output formats, selected with `-o` or `--output`:
 | `json` | JSON View | Compact structured output for tools and automation |
 | `pretty-json` | Pretty JSON View | Formatted structured output for human inspection |
 
-`--output` accepts one of these five values. When it is omitted, CTX uses the `default` format.
+`--output` accepts one of these five values. Output format names are case-insensitive. When `--output` is omitted, CTX uses the `default` format.
 
 Tasks additionally provide two structural views:
 

@@ -16,10 +16,10 @@ Search decisions using filters and sorting.
 | --field | -f | | Field used for filtering. Available fields: id, topic, reasoning, timestamp, tags, createdAt, lastModifiedAt, referenceType, referenceIdentifier. Defaults to `topic`. |
 | --expression | -x | Yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `timestamp`. |
-| --sort | | | Sort direction (`ASC` or `DESC`). |
+| --sort | | | Sort direction (`ASC` or `DESC`, case-insensitive). |
 | --page | | | Page number. |
 | --size | | | Page size. |
-| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json`. Defaults to `default`. |
+| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json` (case-insensitive). Defaults to `default`. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
 

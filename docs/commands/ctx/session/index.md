@@ -13,7 +13,7 @@ Manage project sessions.
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json`. Defaults to `default`. |
+| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json` (case-insensitive). Defaults to `default`. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
 

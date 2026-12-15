@@ -54,8 +54,8 @@ The query command accepts the same common query controls and the same output con
 | `--page` | Page number to return. Defaults to `1`. |
 | `--size` | Number of records in a page. Defaults to `10`. |
 | `--sort-by` | Field used to sort the matching records. Each domain provides its own default. |
-| `--sort` | Sort direction: `ASC` or `DESC`. Defaults to `DESC`. |
-| `--output`, `-o` | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json`. Defaults to `default`. |
+| `--sort` | Sort direction: `ASC` or `DESC` (case-insensitive). Defaults to `DESC`. |
+| `--output`, `-o` | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json` (case-insensitive). Defaults to `default`. |
 
 For example:
 
@@ -545,7 +545,7 @@ For example:
 ctx log query -f tag -x equals:ISSUE --sort-by timestamp --sort DESC
 ```
 
-The default sort direction is `DESC`.
+The sort direction is case-insensitive, so `asc` and `desc` are accepted. The default sort direction is `DESC`.
 
 Each domain provides a default sort field so that common queries do not require explicit sorting options.
 
@@ -616,7 +616,7 @@ Validation occurs at several levels:
 3. The expression must be valid for the type of the selected field.
 4. Pagination values must be positive.
 5. The sort field must be supported by the selected domain.
-6. The sort direction must be `ASC` or `DESC`.
+6. The sort direction must be `ASC` or `DESC`, in any letter case.
 
 If the expression cannot be interpreted for the selected field type, the query is rejected rather than silently producing an unexpected result.
 

@@ -16,10 +16,10 @@ Search tasks using filters and sorting.
 | --field | -f | | Field used for filtering. Available fields: id, task, description, status, createdAt, completedAt, lastModifiedAt, blockReason. Defaults to `status`. |
 | --expression | -x | Yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `createdAt`. |
-| --sort | | | Sort direction (`ASC` or `DESC`). |
+| --sort | | | Sort direction (`ASC` or `DESC`, case-insensitive). |
 | --page | | | Page number. |
 | --size | | | Page size. |
-| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json`. Defaults to `default`. |
+| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json` (case-insensitive). Defaults to `default`. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
 

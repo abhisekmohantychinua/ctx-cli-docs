@@ -13,7 +13,7 @@ Add a new log.
 
 | argument | required | description |
 | --- | --- | --- |
-| tag | no | Log tag. Captured from the first argument when two arguments are provided. Defaults to `NOTE` when one argument is provided. |
+| tag | no | Log tag (case-insensitive). Captured from the first argument when two arguments are provided. Defaults to `NOTE` when one argument is provided. |
 | note | yes | Note describing the log. Captured from the only argument when one argument is provided, or from the second argument when two are provided. |
 
 ### Options
@@ -49,7 +49,7 @@ The log note is required. The positional arguments determine whether a tag is al
 - With two arguments, the first argument is the tag and the second is the note.
 - With no arguments, the command reports an error because the note is required.
 
-The tag must be one of `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`.
+The tag must be one of `NOTE`, `IDEA`, `ISSUE`, or `ATTEMPT`. Tag values are case-insensitive and are stored in uppercase.
 
 Quote the note when it contains spaces.
 

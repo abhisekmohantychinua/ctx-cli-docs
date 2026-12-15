@@ -23,7 +23,7 @@ Update one or more existing tasks.
 | --description | | | Task description. Prompts for a value when none is provided. |
 | --created-at | | | Task creation time as an ISO-8601 instant, or `null` to clear it. |
 | --completed-at | | | Task completion time as an ISO-8601 instant, or `null` to clear it. |
-| --status | | | Task status (`PENDING`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`). |
+| --status | | | Task status (`PENDING`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`; case-insensitive). |
 | --block-reason | | | Task block reason, or `null` to clear it. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
@@ -49,6 +49,8 @@ Only the options you provide are applied. Fields that are not provided remain un
 `--task` and `--description` can be provided directly or entered interactively by supplying the option without a value. `--task` is limited to **150 characters**, and `--description` and `--block-reason` are limited to **300 characters**. `--created-at` and `--completed-at` accept ISO-8601 instants, and `null` clears the timestamp. `--block-reason=null` clears the block reason.
 
 `--started-at` and `--blocked-at` are not available. Those timestamps are managed by the task lifecycle commands.
+
+`--status` is case-insensitive, so values such as `pending` or `in_progress` are accepted. Status values are stored in uppercase.
 
 After applying the options, CTX validates each proposed task against its status:
 

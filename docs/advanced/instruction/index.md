@@ -70,6 +70,8 @@ CTX provides presets that place its generated instruction in a location recogniz
 | `codex` | `AGENTS.md` |
 | `claude` | `CLAUDE.md` |
 
+Preset names are case-insensitive.
+
 These presets only determine **where the generated instructions are written**. The generated content remains focused on making CTX available to the AI workflow.
 
 AI environments increasingly support persistent project-level instruction mechanisms, but the location and format vary between environments. CTX uses presets so users do not need to manually determine the appropriate destination for each supported environment.
@@ -208,7 +210,7 @@ The versioned specification is an implementation detail of how CTX keeps generat
 
 | Option | Required | Type | Description |
 | --- | --- | --- | --- |
-| `--preset` | No* | string | Select a supported AI environment preset. |
+| `--preset` | No* | string | Select a supported AI environment preset (case-insensitive). |
 | `--path` | No* | path | Specify a relative Markdown file path. |
 | `--overwrite` | No | boolean | Replace the existing instruction file. |
 
