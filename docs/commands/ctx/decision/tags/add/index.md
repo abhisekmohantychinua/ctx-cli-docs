@@ -44,31 +44,31 @@ If the specified decision does not exist, the command reports an error and does 
 ### Add a tag
 
 ```bash
-ctx decision tags D3 add --tags=backend
+ctx decision tags d3 add --tags=backend
 ```
 
-Adds the `backend` tag to decision `D3`.
+Adds the `backend` tag to decision `d3`.
 
 ### Add multiple tags
 
 ```bash
-ctx decision tags D3 add --tags=database,architecture,backend
+ctx decision tags d3 add --tags=database,architecture,backend
 ```
 
-Adds multiple tags to decision `D3`.
+Adds multiple tags to decision `d3`.
 
 ### Add tags using repeated options
 
 ```bash
-ctx decision tags D3 add --tags=database --tags=backend
+ctx decision tags d3 add --tags=database --tags=backend
 ```
 
-Adds both tags to decision `D3`.
+Adds both tags to decision `d3`.
 
 ### Add a tag that already exists
 
 ```bash
-ctx decision tags D3 add --tags=backend
+ctx decision tags d3 add --tags=backend
 ```
 
-Leaves the existing `backend` tag unchanged if it is already associated with decision `D3`.
+Leaves the existing `backend` tag unchanged if it is already associated with decision `d3`.

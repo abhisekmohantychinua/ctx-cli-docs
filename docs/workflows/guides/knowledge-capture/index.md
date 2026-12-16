@@ -15,7 +15,7 @@ Record an observation when you discover something useful about the project,
 codebase, environment, or current task.
 
 ```bash
-ctx log add --note="The API requires the client ID in the request header"
+ctx log add "The API requires the client ID in the request header"
 ```
 
 CTX stores the observation as a log entry. You can review or query it later when the same information becomes relevant.
@@ -25,7 +25,7 @@ CTX stores the observation as a log entry. You can review or query it later when
 Record a failed attempt when an approach does not work but the result may help you or someone else avoid repeating the same mistake.
 
 ```bash
-ctx log add --tag=ATTEMPT --note="Tried using the refresh token as the access token"
+ctx log add ATTEMPT "Tried using the refresh token as the access token"
 ```
 
 The failed attempt remains available as part of the project history and can help explain why a different approach was chosen.
@@ -35,7 +35,7 @@ The failed attempt remains available as part of the project history and can help
 Record an issue when you identify a problem that needs further investigation or prevents the current task from progressing.
 
 ```bash
-ctx log add --tag=ISSUE --note="Authentication fails when the access token expires"
+ctx log add ISSUE "Authentication fails when the access token expires"
 ```
 
 The issue is stored in the project context and can be reviewed while investigating the problem or resuming the task.
@@ -45,8 +45,7 @@ The issue is stored in the project context and can be reviewed while investigati
 Record a decision when you choose one approach over another and the reasoning may be useful later.
 
 ```bash
-ctx decision create \
-  --topic="Authentication strategy" \
+ctx decision create "Authentication strategy" \
   --reasoning="Use short-lived access tokens with refresh tokens" \
   --tags=authentication
 ```

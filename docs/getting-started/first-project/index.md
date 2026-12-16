@@ -135,36 +135,32 @@ CTX instructions are stable guidance for the AI. The changing project context st
 Start your first work session:
 
 ```bash
-ctx start --notes="Start apiwatch and build the first usable CLI scaffold."
+ctx start "Start apiwatch and build the first usable CLI scaffold."
 ```
 
 Create the main task:
 
 ```bash
-ctx task create \
-  --task="Build apiwatch first version" \
+ctx task create "Build apiwatch first version" \
   --description="Create a small Python CLI that stores API endpoints, checks their health, records results, and prints a report."
 ```
 
-In a fresh project, this will usually create `T1`.
+In a fresh project, this will usually create `t1`.
 
-Create subtasks under `T1`:
+Create subtasks under `t1`:
 
 ```bash
-ctx task create T1 \
-  --task="Scaffold the Python CLI" \
+ctx task create "Scaffold the Python CLI" t1 \
   --description="Create package structure, command entry point, endpoint storage, and tests for add/list behavior."
 ```
 
 ```bash
-ctx task create T1 \
-  --task="Implement endpoint checks" \
+ctx task create "Implement endpoint checks" t1 \
   --description="Check configured endpoints, classify health, handle failures, and store check results."
 ```
 
 ```bash
-ctx task create T1 \
-  --task="Review and finish v1" \
+ctx task create "Review and finish v1" t1 \
   --description="Run tests, improve small CLI rough edges, and record final project history."
 ```
 
@@ -177,14 +173,13 @@ ctx task tree
 Start the first implementation task:
 
 ```bash
-ctx task start T2
+ctx task start t2
 ```
 
 Record why you are starting small:
 
 ```bash
-ctx decision create \
-  --topic="Keep apiwatch v1 as a local Python CLI" \
+ctx decision create "Keep apiwatch v1 as a local Python CLI" \
   --reasoning="The first project should demonstrate CTX, human review, and AI-assisted implementation without adding infrastructure noise." \
   --tags=scope,python,cli \
   --task
@@ -193,9 +188,8 @@ ctx decision create \
 Add a short log:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Starting with endpoint storage and add/list commands before implementing HTTP checks." \
+ctx log add NOTE \
+  "Starting with endpoint storage and add/list commands before implementing HTTP checks." \
   --task
 ```
 
@@ -234,9 +228,8 @@ After making changes, summarize:
 Record that AI handoff in CTX:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Asked AI to scaffold apiwatch with add/list commands, local endpoint storage, and initial tests." \
+ctx log add ATTEMPT \
+  "Asked AI to scaffold apiwatch with add/list commands, local endpoint storage, and initial tests." \
   --task
 ```
 
@@ -278,34 +271,31 @@ python -m apiwatch list
 If something fails, record the issue:
 
 ```bash
-ctx log add \
-  --tag=ISSUE \
-  --note="Initial scaffold did not pass tests until CLI argument handling was corrected." \
+ctx log add ISSUE \
+  "Initial scaffold did not pass tests until CLI argument handling was corrected." \
   --task
 ```
 
 If you or the AI tries a fix, record the attempt:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Adjusted CLI parsing and reran pytest after reviewing the failing add/list test." \
+ctx log add ATTEMPT \
+  "Adjusted CLI parsing and reran pytest after reviewing the failing add/list test." \
   --task
 ```
 
 When the scaffold works, record the validation:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Scaffold is working: add/list commands run and the initial tests pass." \
+ctx log add NOTE \
+  "Scaffold is working: add/list commands run and the initial tests pass." \
   --task
 ```
 
-Complete the task:
+Mark the task as done:
 
 ```bash
-ctx task complete T2
+ctx task done t2
 ```
 
 End the session:
@@ -375,21 +365,20 @@ ctx decision query \
 Start a new session:
 
 ```bash
-ctx start --notes="Resume apiwatch after interruption and implement endpoint health checks."
+ctx start "Resume apiwatch after interruption and implement endpoint health checks."
 ```
 
 Start the next task:
 
 ```bash
-ctx task start T3
+ctx task start t3
 ```
 
 Record the resumption:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Resumed after a break by reading ctx status, task tree, recent logs, and decisions before asking AI to continue." \
+ctx log add NOTE \
+  "Resumed after a break by reading ctx status, task tree, recent logs, and decisions before asking AI to continue." \
   --task
 ```
 
@@ -440,9 +429,8 @@ After making changes, summarize:
 Record the AI handoff:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Asked AI to implement check/report commands, health classification, result history, and tests." \
+ctx log add ATTEMPT \
+  "Asked AI to implement check/report commands, health classification, result history, and tests." \
   --task
 ```
 
@@ -457,8 +445,7 @@ Should redirects count as healthy?
 For this first version, keep the rule strict:
 
 ```bash
-ctx decision create \
-  --topic="Only HTTP 2xx responses count as healthy in apiwatch v1" \
+ctx decision create "Only HTTP 2xx responses count as healthy in apiwatch v1" \
   --reasoning="A strict rule is easier to explain, test, and trust. Redirect handling and custom success ranges can be future improvements." \
   --tags=http,health-check,v1 \
   --task
@@ -482,9 +469,8 @@ Do not add redirect configuration yet.
 Record the change:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Clarified v1 health behavior: only 2xx responses are healthy; redirects are out of scope." \
+ctx log add NOTE \
+  "Clarified v1 health behavior: only 2xx responses are healthy; redirects are out of scope." \
   --task
 ```
 
@@ -504,16 +490,15 @@ python -m apiwatch report
 If everything works:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Endpoint checks and report command work; tests cover 2xx, non-2xx, failure handling, and result history." \
+ctx log add NOTE \
+  "Endpoint checks and report command work; tests cover 2xx, non-2xx, failure handling, and result history." \
   --task
 ```
 
-Complete the task:
+Mark the task as done:
 
 ```bash
-ctx task complete T3
+ctx task done t3
 ```
 
 End the session:
@@ -534,13 +519,13 @@ git commit -m "Implement endpoint checks and report"
 Start the final session:
 
 ```bash
-ctx start --notes="Review apiwatch v1, keep scope small, and finish the first project."
+ctx start "Review apiwatch v1, keep scope small, and finish the first project."
 ```
 
 Start the final task:
 
 ```bash
-ctx task start T4
+ctx task start t4
 ```
 
 Inspect the current state:
@@ -577,9 +562,8 @@ Return:
 Record the review handoff:
 
 ```bash
-ctx log add \
-  --tag=ATTEMPT \
-  --note="Asked AI to review apiwatch v1 for bugs, CLI clarity, missing tests, and small usage notes without expanding scope." \
+ctx log add ATTEMPT \
+  "Asked AI to review apiwatch v1 for bugs, CLI clarity, missing tests, and small usage notes without expanding scope." \
   --task
 ```
 
@@ -592,27 +576,25 @@ python -m pytest
 Record the result:
 
 ```bash
-ctx log add \
-  --tag=NOTE \
-  --note="Final review completed and pytest passes for apiwatch v1." \
+ctx log add NOTE \
+  "Final review completed and pytest passes for apiwatch v1." \
   --task
 ```
 
 Record the final scope decision:
 
 ```bash
-ctx decision create \
-  --topic="Finish apiwatch v1 without adding scheduling or alerts" \
+ctx decision create "Finish apiwatch v1 without adding scheduling or alerts" \
   --reasoning="The first project is complete once the CLI can store endpoints, check health, record results, report history, and pass tests. Scheduling and alerts are useful later features but would distract from the getting-started workflow." \
   --tags=scope,v1,finish \
   --task
 ```
 
-Complete the final task and the parent task:
+Mark the final task and the parent task as done:
 
 ```bash
-ctx task complete T4
-ctx task complete T1
+ctx task done t4
+ctx task done t1
 ```
 
 End the session:
@@ -692,32 +674,32 @@ ctx decision query \
 
 ### Export The History
 
-CTX commands support JSON and pretty JSON views for structured output.
+CTX commands support structured output through `--output` (`-o`). Use `--output=pretty-json` for readable JSON, or `--output=json` for compact JSON.
 
 Create a small project-history export with the documented query commands:
 
 ```bash
 ctx session query \
   -f status -x equals:INACTIVE \
-  --sort-by=createdAt --sort=ASC --pretty-json
+  --sort-by=createdAt --sort=ASC --output=pretty-json
 ```
 
 ```bash
 ctx task query \
   -f status -x equals:COMPLETED \
-  --sort-by=createdAt --sort=ASC --pretty-json
+  --sort-by=createdAt --sort=ASC --output=pretty-json
 ```
 
 ```bash
 ctx log query \
   -f timestamp -x before::now \
-  --sort-by=timestamp --sort=ASC --pretty-json
+  --sort-by=timestamp --sort=ASC --output=pretty-json
 ```
 
 ```bash
 ctx decision query \
   -f timestamp -x before::now \
-  --sort-by=timestamp --sort=ASC --pretty-json
+  --sort-by=timestamp --sort=ASC --output=pretty-json
 ```
 
 If you want to keep the complete CTX project context with the repository, preserve the `.ctx` directory according to your project policy.
@@ -731,13 +713,13 @@ The workflow was:
 ```bash
 ctx init
 ctx generate instruction --preset=codex
-ctx start --notes="Start apiwatch and build the first usable CLI scaffold."
-ctx task create --task="Build apiwatch first version"
-ctx task create T1 --task="Scaffold the Python CLI"
-ctx task start T2
-ctx log add --tag=ATTEMPT --note="Asked AI to scaffold the CLI." --task
-ctx decision create --topic="Keep apiwatch v1 as a local Python CLI" --task
-ctx task complete T2
+ctx start "Start apiwatch and build the first usable CLI scaffold."
+ctx task create "Build apiwatch first version"
+ctx task create "Scaffold the Python CLI" t1
+ctx task start t2
+ctx log add ATTEMPT "Asked AI to scaffold the CLI." --task
+ctx decision create "Keep apiwatch v1 as a local Python CLI" --task
+ctx task done t2
 ctx session end
 ```
 
@@ -747,21 +729,21 @@ Then you resumed later:
 ctx status
 ctx task tree
 ctx logs --count=10
-ctx start --notes="Resume apiwatch after interruption and implement endpoint health checks."
-ctx task start T3
-ctx log add --tag=NOTE --note="Resumed from CTX context before asking AI to continue." --task
+ctx start "Resume apiwatch after interruption and implement endpoint health checks."
+ctx task start t3
+ctx log add NOTE "Resumed from CTX context before asking AI to continue." --task
 ```
 
 And finished with review and history:
 
 ```bash
-ctx task complete T4
-ctx task complete T1
+ctx task done t4
+ctx task done t1
 ctx session end
-ctx session query -f status -x equals:INACTIVE --pretty-json
-ctx task query -f status -x equals:COMPLETED --pretty-json
-ctx log query -f timestamp -x before::now --pretty-json
-ctx decision query -f timestamp -x before::now --pretty-json
+ctx session query -f status -x equals:INACTIVE --output=pretty-json
+ctx task query -f status -x equals:COMPLETED --output=pretty-json
+ctx log query -f timestamp -x before::now --output=pretty-json
+ctx decision query -f timestamp -x before::now --output=pretty-json
 ```
 
 The project stayed small. The context became meaningful.

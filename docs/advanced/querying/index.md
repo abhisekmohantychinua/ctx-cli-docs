@@ -45,7 +45,7 @@ ctx log query
 ctx dec query
 ```
 
-The query command accepts the same common query controls and the same output view controls across these domains:
+The query command accepts the same common query controls and the same output controls across these domains:
 
 | Option | Purpose |
 | --- | --- |
@@ -54,11 +54,8 @@ The query command accepts the same common query controls and the same output vie
 | `--page` | Page number to return. Defaults to `1`. |
 | `--size` | Number of records in a page. Defaults to `10`. |
 | `--sort-by` | Field used to sort the matching records. Each domain provides its own default. |
-| `--sort` | Sort direction: `ASC` or `DESC`. Defaults to `DESC`. |
-| `-v`, `--verbose` | Display the full detailed record view for each result. |
-| `-s`, `--short`, `--oneline` | Display each matching record in the compact single-line view. |
-| `--json` | Output each matching record as compact JSON. |
-| `--pretty-json` | Output each matching record as formatted pretty JSON. |
+| `--sort` | Sort direction: `ASC` or `DESC` (case-insensitive). Defaults to `DESC`. |
+| `--output`, `-o` | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json` (case-insensitive). Defaults to `default`. |
 
 For example:
 
@@ -106,8 +103,10 @@ Session queries support:
 | --- | --- |
 | `id` | String expression |
 | `status` | Enum expression |
-| `createdAt` | Date expression |
-| `endedAt` | Date expression |
+| `startedAt` | Instant expression |
+| `endedAt` | Instant expression |
+| `createdAt` | Instant expression |
+| `lastModifiedAt` | Instant expression |
 | `notes` | String expression |
 
 The default filter field is `status`. The default sort field is `createdAt`.
@@ -122,8 +121,9 @@ Task queries support:
 | `task` | String expression |
 | `description` | String expression |
 | `status` | Enum expression |
-| `createdAt` | Date expression |
-| `completedAt` | Date expression |
+| `createdAt` | Instant expression |
+| `completedAt` | Instant expression |
+| `lastModifiedAt` | Instant expression |
 | `blockReason` | String expression |
 
 The default filter field is `status`. The default sort field is `createdAt`.
@@ -136,8 +136,10 @@ Log queries support:
 | --- | --- |
 | `id` | String expression |
 | `note` | String expression |
-| `timestamp` | Date expression |
+| `timestamp` | Instant expression |
 | `tag` | Enum expression |
+| `createdAt` | Instant expression |
+| `lastModifiedAt` | Instant expression |
 | `referenceType` | String expression |
 | `referenceIdentifier` | String expression |
 
@@ -152,8 +154,10 @@ Decision queries support:
 | `id` | String expression |
 | `topic` | String expression |
 | `reasoning` | String expression |
-| `timestamp` | Date expression |
+| `timestamp` | Instant expression |
 | `tags` | String expression |
+| `createdAt` | Instant expression |
+| `lastModifiedAt` | Instant expression |
 | `referenceType` | String expression |
 | `referenceIdentifier` | String expression |
 
@@ -330,9 +334,9 @@ The same operators can be negated:
 !lessThan:10
 ```
 
-## Date Expressions
+## Instant Expressions
 
-Date fields support equality and temporal comparisons.
+`Instant` fields support equality and temporal comparisons.
 
 ```text
 equals:2026-01-01T00:00:00Z
@@ -347,11 +351,17 @@ after:2026-01-01T00:00:00Z
 before:2026-01-01T00:00:00Z
 ```
 
-`after` has the same comparison semantics as `greaterThan`, while `before` has the same semantics as `lessThan`.
+`after` has the same comparison semantics as `greaterThan`, while `before` has the same semantics as `lessThan`. All these operators support negation, such as:
+
+```text
+!before:2026-01-01T00:00:00Z
+```
+
+`Instant` values use ISO-8601 format and must include an offset or `Z`.
 
 ### Current Time
 
-The special value `:now` represents the current instant.
+For `Instant` fields, the special value `:now` represents the current instant.
 
 For example:
 
@@ -360,19 +370,85 @@ before::now
 after::now
 ```
 
-This is useful when a query needs to express a condition relative to the time at which it is executed.
+This is useful when a query needs to express a condition relative to the time at which it is executed. The value is resolved when the expression is parsed, not every time the resulting predicate is evaluated.
 
-### Custom Date Formats
+### Custom Instant Formats
 
-Date expressions can also provide a formatter when a date is not written in the default ISO representation.
+`Instant` expressions can also provide a `DateTimeFormatter` pattern in parentheses when a value is not written in the default ISO representation.
 
 For example:
 
 ```text
 before:21/08/2026(dd/MM/yyyy)
+equals:10/01/2024 14:15:30 +02:00(dd/MM/yyyy HH:mm:ss XXX)
 ```
 
-The formatter in parentheses tells CTX how to interpret the supplied date value.
+The formatter parses zoned or offset values when they are present. Values without timezone information are interpreted using the system default timezone. A date-only value is interpreted at the start of that date, and a time-only value uses the epoch date.
+
+A formatter must not be blank, and `:now` cannot be combined with a formatter:
+
+```text
+before:21/08/2026()
+before::now(dd/MM/yyyy)
+```
+
+Both expressions are invalid.
+
+## Local Date and Time Expressions
+
+The query expression language also supports `LocalDate`, `LocalTime`, and `LocalDateTime` fields. The built-in timestamp fields in sessions, tasks, logs, and decisions use `Instant`; the local temporal types apply to queryable fields declared with those types. These fields support equality and temporal comparisons using the same operators.
+
+```text
+equals:2026-01-01
+greaterThan:2026-01-01
+lessThan:2026-01-01
+after:2026-01-01
+before:2026-01-01
+```
+
+`after` is an alias for `greaterThan`, and `before` is an alias for `lessThan`. All operators support negation, such as:
+
+```text
+!greaterThan:2026-01-01
+```
+
+Values use the ISO-8601 format for their field type.
+
+| Type | Example value |
+| --- | --- |
+| `LocalDate` | `2026-01-01` |
+| `LocalTime` | `10:15:30` |
+| `LocalDateTime` | `2026-01-01T10:15:30` |
+
+For example:
+
+```text
+after:2026-01-01
+before:10:15:30
+!greaterThan:2026-01-01T10:15:30
+```
+
+The special value `:now` resolves using the system default timezone and the target local type:
+
+```text
+equals::now
+before::now
+after::now
+```
+
+### Custom Local Formats
+
+An explicit `DateTimeFormatter` pattern can be appended to the value in parentheses:
+
+```text
+after:21/08/2026(dd/MM/yyyy)
+before:10-15-30(HH-mm-ss)
+equals:21/08/2026 10-15-30(dd/MM/yyyy HH-mm-ss)
+```
+
+Each value is parsed directly as the corresponding local type. CTX does not convert zoned values through a timezone for `LocalDate`, `LocalTime`, or `LocalDateTime`. A formatter must not be blank, and `:now` cannot be combined with a formatter.
+
+The common `:null` and `!:null` expressions are supported for these fields as they are for all query types.
 
 ## Boolean Expressions
 
@@ -469,7 +545,7 @@ For example:
 ctx log query -f tag -x equals:ISSUE --sort-by timestamp --sort DESC
 ```
 
-The default sort direction is `DESC`.
+The sort direction is case-insensitive, so `asc` and `desc` are accepted. The default sort direction is `DESC`.
 
 Each domain provides a default sort field so that common queries do not require explicit sorting options.
 
@@ -521,13 +597,13 @@ ctx session query -f endedAt -x :null
 
 ### Find Recent Records
 
-Date fields can be queried relative to the current time when the field supports date expressions.
+Temporal fields can be queried relative to the current time when the field supports temporal expressions.
 
 ```bash
 ctx session query -f createdAt -x after::now
 ```
 
-For a useful historical range, provide an explicit date or time value instead.
+For a useful historical range, provide an explicit instant or local date and time value instead.
 
 ## Query Validation
 
@@ -540,7 +616,7 @@ Validation occurs at several levels:
 3. The expression must be valid for the type of the selected field.
 4. Pagination values must be positive.
 5. The sort field must be supported by the selected domain.
-6. The sort direction must be `ASC` or `DESC`.
+6. The sort direction must be `ASC` or `DESC`, in any letter case.
 
 If the expression cannot be interpreted for the selected field type, the query is rejected rather than silently producing an unexpected result.
 
@@ -601,7 +677,7 @@ The exact human-readable arrangement of these values is intentionally documented
 
 Query results follow the same presentation model as other CTX records, with query-specific metadata layered on top. The query semantics remain the same; only the output format changes.
 
-See [Query Views](../views/index.md#query-views) for the default, JSON, and pretty JSON presentations of a query result.
+See [Query Views](../views/index.md#query-views) for the default, verbose, short, JSON, and pretty JSON presentations of a query result.
 
 ## When to Use Querying
 
@@ -618,7 +694,7 @@ A query:
 - Selects a domain-specific field.
 - Evaluates a linguistic expression against that field.
 - Uses the field's type to determine how the expression is interpreted.
-- Supports string, numeric, date, Boolean, enum, and null expressions where applicable.
+- Supports string, numeric, instant, local date and time, Boolean, enum, and null expressions where applicable.
 - Supports pagination and sorting.
 - Returns matching records together with query metadata.
 - Uses the same query model across sessions, tasks, logs, and decisions.

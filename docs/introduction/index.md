@@ -64,13 +64,13 @@ As work happens, CTX lets you record the parts of the execution process worth pr
 These actions are deliberately small. You should be able to record something useful without interrupting the work itself. For example, a log can capture an observation:
 
 ```bash
-ctx log -t idea "Move validation into the domain layer"
+ctx idea "Move validation into the domain layer"
 ```
 
 A decision can preserve something that might otherwise exist only in your memory:
 
 ```bash
-ctx dec "Use file-based storage instead of a database"
+ctx decision create "Use file-based storage instead of a database"
 ```
 
 ### Persist

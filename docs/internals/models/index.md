@@ -27,6 +27,18 @@ Understand the fields stored in log records, including their timestamp, tag, mes
 
 Understand the structure of decision records, including their topic, reasoning, tags, and references.
 
+## Schema Version
+
+Every model record stores a `schemaVersion` field immediately after its `id`. Lightweight references, such as `TaskReference`, contain only the identifier of the record they point to.
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| schemaVersion | String | Yes | Major CTX version of the data schema used by the record. |
+
+The value is the **major** version of CTX, not the full release version. Records written by `1.0.0` and `1.2.0` store `"1"`, while records written by `2.0.0` store `"2"`.
+
+`schemaVersion` lets CTX determine which data schema a record was written with before reading, displaying, or migrating it. It is written when the record is created and does not change during the record's lifetime.
+
 ## Models and Concepts
 
 The models describe how CTX stores information; they do not change what the concepts mean.

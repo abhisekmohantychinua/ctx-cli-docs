@@ -39,11 +39,11 @@ End the active project session.
 
 ### [ctx session update](./ctx/session/update/)
 
-Modify an existing session.
+Modify one or more existing sessions.
 
 ### [ctx session delete](./ctx/session/delete/)
 
-Delete an inactive session.
+Delete inactive sessions.
 
 ### [ctx session query](./ctx/session/query/)
 
@@ -63,25 +63,21 @@ Manage project tasks and view the task currently in progress or most recently co
 
 Create a new project task and optionally place it under an existing task.
 
+### [ctx task add](./ctx/task/add/)
+
+Create a new task and start it immediately, when no task is in progress.
+
 ### [ctx task start](./ctx/task/start/)
 
 Start an existing task.
-
-### [ctx task complete](./ctx/task/complete/)
-
-Complete a task, with an option to complete its child tasks at the same time.
 
 ### [ctx task block](./ctx/task/block/)
 
 Mark a task as blocked and optionally record why it cannot proceed.
 
-### [ctx task update](./ctx/task/update/)
+### [ctx task done](./ctx/task/done/)
 
-Modify an existing task.
-
-### [ctx task delete](./ctx/task/delete/)
-
-Delete a task while preserving its subtasks.
+Mark a task as done, with an option to mark its child tasks done at the same time.
 
 ### [ctx task move](./ctx/task/move/)
 
@@ -95,6 +91,14 @@ List all project tasks in a flat view.
 
 View project tasks as a hierarchy.
 
+### [ctx task update](./ctx/task/update/)
+
+Modify one or more existing tasks.
+
+### [ctx task delete](./ctx/task/delete/)
+
+Delete tasks while preserving their subtasks.
+
 ### [ctx task query](./ctx/task/query/)
 
 Search task history using filters, sorting, and pagination.
@@ -103,7 +107,7 @@ Search task history using filters, sorting, and pagination.
 
 ### [ctx log](./ctx/log/)
 
-Manage project logs. When used without a subcommand, it adds a new log.
+Manage project logs through its subcommands.
 
 ### [ctx log add](./ctx/log/add/)
 
@@ -117,17 +121,29 @@ List recent project logs.
 
 Quickly list recent logs using the shorter `ctx logs` command.
 
+### [ctx note](./ctx/note/)
+
+Record a note with the shorter `ctx note "..."` command.
+
+### [ctx attempt](./ctx/attempt/)
+
+Record an attempt with the shorter `ctx attempt "..."` command.
+
+### [ctx issue](./ctx/issue/)
+
+Record an issue with the shorter `ctx issue "..."` command.
+
+### [ctx idea](./ctx/idea/)
+
+Record an idea with the shorter `ctx idea "..."` command.
+
 ### [ctx log update](./ctx/log/update/)
 
-Modify an existing log or manage its reference.
-
-### [ctx log update reference](./ctx/log/update/reference/)
-
-Change or remove the session or task reference associated with a log.
+Modify one or more existing logs, including their references.
 
 ### [ctx log delete](./ctx/log/delete/)
 
-Delete an existing log.
+Delete logs.
 
 ### [ctx log query](./ctx/log/query/)
 
@@ -143,22 +159,6 @@ Manage project decisions.
 
 Create a decision record with its topic, reasoning, tags, and optional reference.
 
-### [ctx decision update](./ctx/decision/update/)
-
-Modify an existing decision or manage its reference.
-
-### [ctx decision update reference](./ctx/decision/update/reference/)
-
-Change or remove the session or task reference associated with a decision.
-
-### [ctx decision delete](./ctx/decision/delete/)
-
-Delete an existing decision.
-
-### [ctx decision query](./ctx/decision/query/)
-
-Search decision history using filters, sorting, and pagination.
-
 ### [ctx decision tags](./ctx/decision/tags/)
 
 Manage the tags associated with a decision.
@@ -170,6 +170,18 @@ Add one or more tags to a decision.
 ### [ctx decision tags remove](./ctx/decision/tags/remove/)
 
 Remove one or more tags from a decision.
+
+### [ctx decision update](./ctx/decision/update/)
+
+Modify one or more existing decisions, including their references.
+
+### [ctx decision delete](./ctx/decision/delete/)
+
+Delete decisions.
+
+### [ctx decision query](./ctx/decision/query/)
+
+Search decision history using filters, sorting, and pagination.
 
 ## Generate
 

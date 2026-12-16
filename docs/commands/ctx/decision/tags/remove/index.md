@@ -44,31 +44,31 @@ If the specified decision does not exist, the command reports an error and does 
 ### Remove a tag
 
 ```bash
-ctx decision tags D3 remove --tags=backend
+ctx decision tags d3 remove --tags=backend
 ```
 
-Removes the `backend` tag from decision `D3`.
+Removes the `backend` tag from decision `d3`.
 
 ### Remove multiple tags
 
 ```bash
-ctx decision tags D3 remove --tags=database,backend
+ctx decision tags d3 remove --tags=database,backend
 ```
 
-Removes the specified tags from decision `D3`.
+Removes the specified tags from decision `d3`.
 
 ### Remove tags using repeated options
 
 ```bash
-ctx decision tags D3 remove --tags=database --tags=backend
+ctx decision tags d3 remove --tags=database --tags=backend
 ```
 
-Removes both tags from decision `D3`.
+Removes both tags from decision `d3`.
 
 ### Remove a tag that does not exist
 
 ```bash
-ctx decision tags D3 remove --tags=frontend
+ctx decision tags d3 remove --tags=frontend
 ```
 
-Leaves the decision unchanged when the `frontend` tag is not associated with decision `D3`.
+Leaves the decision unchanged when the `frontend` tag is not associated with decision `d3`.

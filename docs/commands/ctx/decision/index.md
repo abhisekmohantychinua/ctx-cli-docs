@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 13
 description: Manage project decisions.
 ---
 
@@ -19,10 +19,10 @@ Manage project decisions.
 ### Subcommands
 
 - [create, c](./create/) - Create a new decision record.
-- [update, u](./update/) - Update an existing project decision.
-- [delete, d](./delete/) - Delete a decision.
-- [query, q](./query/) - Search decisions using filters and sorting.
 - [tags, k](./tags/) - Manage decision tags.
+- [update, u](./update/) - Update one or more existing project decisions.
+- [delete, d](./delete/) - Delete decisions.
+- [query, q](./query/) - Search decisions using filters and sorting.
 
 ## What it does
 
@@ -55,10 +55,10 @@ Displays the available decision operations.
 ### Create a decision
 
 ```bash
-ctx decision create
+ctx decision create "Use PostgreSQL for the application database"
 ```
 
-Starts the decision creation operation.
+Creates a decision with the specified topic.
 
 ### Search decisions
 

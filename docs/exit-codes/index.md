@@ -137,7 +137,9 @@ The important distinction is that `1` and `2` are themselves meaningful error co
 | :---: | --- |
 | 200 | A session is already active |
 | 201 | No active session exists |
+| 202 | The update would leave multiple sessions active |
 | 210 | The requested session does not exist |
+| 220 | One or more proposed session updates failed validation |
 | 230 | An active session cannot be deleted |
 
 ### Tasks
@@ -145,6 +147,7 @@ The important distinction is that `1` and `2` are themselves meaningful error co
 | Code | Meaning |
 | :---: | --- |
 | 310 | The requested task does not exist |
+| 320 | One or more proposed task updates failed validation |
 | 340 | The task does not have a parent task |
 | 341 | The task has reached the maximum subtask depth |
 | 342 | A task cannot be moved under itself |
@@ -160,12 +163,14 @@ The important distinction is that `1` and `2` are themselves meaningful error co
 | Code | Meaning |
 | :---: | --- |
 | 410 | The requested log does not exist |
+| 420 | One or more proposed log updates failed validation |
 
 ### Decisions
 
 | Code | Meaning |
 | :---: | --- |
 | 510 | The requested decision does not exist |
+| 520 | One or more proposed decision updates failed validation |
 
 ## Working With Exit Codes
 
@@ -176,10 +181,10 @@ A caller can use the returned code to determine whether a command succeeded and,
 For example:
 
 ```bash
-ctx task start T12
+ctx task start t12
 ```
 
-If task `T12` cannot be started because another task is already in progress, CTX returns error code `360`.
+If task `t12` cannot be started because another task is already in progress, CTX returns error code `360`.
 
 A script can therefore handle the result using the process exit code without parsing the human-readable error message.
 

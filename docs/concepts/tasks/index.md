@@ -18,19 +18,19 @@ Each task represents a unit of work that can be created, worked on, blocked, and
 For example:
 
 ```text
-T1: Build Project Management System (PENDING)
-+-- T2: Design System Architecture (PENDING)
-|   +-- T5: Design Database Schema (COMPLETED)
-|   +-- T6: Design API Structure (COMPLETED)
-|   +-- T7: Define Authentication Strategy (PENDING)
-+-- T3: Implement Core Features (PENDING)
-|   +-- T8: Implement User Management (IN PROGRESS)
-|   +-- T9: Implement Task Management (COMPLETED)
-|   +-- T10: Implement Notifications (PENDING)
-+-- T4: Testing and Deployment (PENDING)
-    +-- T11: Write Unit Tests (BLOCKED)
-    +-- T12: Run Integration Tests (PENDING)
-    +-- T13: Configure Production Deployment (PENDING)
+t1: Build Project Management System (PENDING)
++-- t2: Design System Architecture (PENDING)
+|   +-- t5: Design Database Schema (COMPLETED)
+|   +-- t6: Design API Structure (COMPLETED)
+|   +-- t7: Define Authentication Strategy (PENDING)
++-- t3: Implement Core Features (PENDING)
+|   +-- t8: Implement User Management (IN PROGRESS)
+|   +-- t9: Implement Task Management (COMPLETED)
+|   +-- t10: Implement Notifications (PENDING)
++-- t4: Testing and Deployment (PENDING)
+    +-- t11: Write Unit Tests (BLOCKED)
+    +-- t12: Run Integration Tests (PENDING)
+    +-- t13: Configure Production Deployment (PENDING)
 ```
 
 ## Task Lifecycle
@@ -45,7 +45,7 @@ flowchart TD
     B -->|Start| C["IN_PROGRESS"]
     C -->|Block| D["BLOCKED"]
     D -->|Resume| C
-    C -->|Complete| E["COMPLETED"]
+    C -->|Done| E["COMPLETED"]
 ```
 
 ### Creating a Task
@@ -54,7 +54,7 @@ A newly created task represents work that exists but has not started yet. When a
 
 - Creates a new task record.
 - Assigns a unique identifier.
-- Records the task creation time.
+- Records the task creation time in `createdAt`.
 - Sets its initial status to `PENDING`.
 
 ### Starting a Task
@@ -63,23 +63,41 @@ A task in this state represents work that is currently being performed. When a t
 
 - Marks the task as `IN_PROGRESS`.
 - Makes the task the project's task in progress.
+- Records the start time in `startedAt`.
+
+### Adding a Task Quickly
+
+Creating a task and then starting it are two separate steps. For a quick task, CTX provides `ctx task add`, which does both in one command.
+
+`ctx task add` accepts the same name, description, and optional parent as task creation, but it only succeeds when no task is in progress. The new task is created and immediately marked as `IN_PROGRESS`. This keeps a short piece of work from requiring two commands while preserving the rule that only one task can be in progress at a time.
 
 ### Blocking a Task
 
 When work on a task cannot continue because something is preventing progress, the task can be marked as `BLOCKED`.
 
-CTX records the reason for the blockage in `blockReason`.
+CTX records the reason for the blockage in `blockReason` and the time the task entered the blocked state in `blockedAt`.
 
 A blocked task remains part of the project's active work. Once the blocking condition is resolved, the task can be started again and return to `IN_PROGRESS`.
 
-### Completing a Task
+### Marking a Task as Done
 
 When the work represented by a task is finished, CTX:
 
 - Marks the task as `COMPLETED`.
 - Records the completion time in `completedAt`.
+- Clears the block reason and blocked time.
+
+The command is `ctx task done`. The word "done" describes the action; the task's state remains `COMPLETED`, and the timestamp field remains `completedAt`.
 
 A completed task remains available as part of the project's execution history.
+
+### Task Timing and Corrections
+
+Tasks record their lifecycle in `createdAt`, `startedAt`, `blockedAt`, and `completedAt`. The `createdAt` and `lastModifiedAt` fields are audit fields maintained by CTX; they describe the record rather than the work.
+
+Use `ctx task update` to correct task fields such as the name, description, creation time, completion time, status, or block reason. The command accepts one or more task identifiers and validates every proposed task before any is saved.
+
+For normal lifecycle changes, prefer `ctx task start`, `ctx task block`, and `ctx task done`. Those commands apply the lifecycle timestamps required by each state.
 
 ## Nested Tasks
 

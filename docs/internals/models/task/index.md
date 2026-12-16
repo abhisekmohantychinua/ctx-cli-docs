@@ -22,12 +22,16 @@ These representations serve different purposes. A task contains its own informat
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the task. |
+| schemaVersion | String | Yes | Major CTX version of the task's data schema. |
 | task | String | Yes | Short name identifying the work. |
 | description | String | No | Additional context describing the work. |
 | status | Enum | Yes | Current execution state of the task. |
 | subtasks | List\<[TaskReference](#task-reference)> | Yes | References to child tasks. |
-| createdAt | Date | Yes | Timestamp at which the task was created. |
-| completedAt | Date | No | Timestamp at which the task was completed. |
+| createdAt | Instant | Yes | Timestamp at which the task record was created. |
+| startedAt | Instant | No | Timestamp at which the task entered `IN_PROGRESS`. |
+| blockedAt | Instant | No | Timestamp at which the task entered `BLOCKED`. |
+| completedAt | Instant | No | Timestamp at which the task was completed. |
+| lastModifiedAt | Instant | Yes | Timestamp at which the task record was last modified. |
 | blockReason | String | No | Reason the task is blocked. |
 
 :::note
@@ -40,6 +44,12 @@ The complete task is stored as a task record. Subtasks are not stored as complet
 
 - The task identifier uniquely identifies a task within the project context.
 - The identifier is generated when the task is created and does not change during the task's lifetime.
+
+#### schemaVersion
+
+- `schemaVersion` records the major version of the CTX data schema used by the task.
+- The value is a string, such as `"1"` or `"2"`.
+- It is required and does not change during the task's lifetime.
 
 #### task
 
@@ -72,18 +82,39 @@ The complete task is stored as a task record. Subtasks are not stored as complet
 
 #### createdAt
 
-- `createdAt` records when the task was created.
-- The value is always present and remains unchanged after creation.
+- `createdAt` is an audit field that records when the task record was created.
+- It is separate from `startedAt`, which records when work on the task began.
+- It can be corrected with `ctx task update --created-at`, and cleared with `--created-at=null`.
+
+#### startedAt
+
+- `startedAt` records when the task entered `IN_PROGRESS`.
+- The value is set by lifecycle commands such as `ctx task start` and `ctx task add`, not by `ctx task update`.
+- It is required for an `IN_PROGRESS` or `COMPLETED` task and remains `null` for a `PENDING` task.
+
+#### blockedAt
+
+- `blockedAt` records when the task entered `BLOCKED`.
+- The value is set by `ctx task block` and cleared when the task leaves the blocked state.
+- It is required for a `BLOCKED` task and remains `null` for any other status.
 
 #### completedAt
 
 - `completedAt` records when the task reaches `COMPLETED`.
 - The field remains `null` while the task has not been completed.
+- It can be corrected with `ctx task update --completed-at`, and cleared with `--completed-at=null`.
+
+#### lastModifiedAt
+
+- `lastModifiedAt` is an audit field that records when the task record was last changed.
+- CTX updates it automatically whenever the task or its relationships change.
+- It is never set directly by the user.
 
 #### blockReason
 
 - `blockReason` explains why a task is currently blocked.
 - The field is populated when the task is `BLOCKED` and remains `null` when the task is not blocked.
+- It can be changed with `ctx task update --block-reason`, and cleared with `--block-reason=null`.
 
 ## Task Reference
 
@@ -95,7 +126,7 @@ A **TaskReference** is a lightweight reference to another task. It contains only
 | --- | --- | --- | --- |
 | id | [Identifier](../../identifier/) | Yes | Unique identifier for the referenced task. |
 
-References do not contain copies of the referenced tasks. This is how CTX represents task hierarchy without embedding complete task records inside other tasks. For example, a parent task may contain references to T2 and T3, while the actual task records remain separate. This distinction is important because a reference identifies which task is related to the current task, not what that task contains.
+References do not contain copies of the referenced tasks. This is how CTX represents task hierarchy without embedding complete task records inside other tasks. For example, a parent task may contain references to t2 and t3, while the actual task records remain separate. This distinction is important because a reference identifies which task is related to the current task, not what that task contains. Because a reference is only a link, it does not carry its own `schemaVersion`; the version belongs to the referenced task record.
 
 ## Resolved Task
 
@@ -111,6 +142,8 @@ A **ResolvedTask** is the representation used when a task reference has been res
 | status      | Current execution state of the task: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `COMPLETED`. |
 | subtasks    | Resolved child tasks represented as a list of `ResolvedTask`.                          |
 | createdAt   | Timestamp at which the task was created.                                               |
+| startedAt   | Timestamp at which the task entered `IN_PROGRESS`. Stays `null` while pending.          |
+| blockedAt   | Timestamp at which the task entered `BLOCKED`. Stays `null` when not blocked.           |
 | completedAt | Timestamp at which the task was completed. Stays `null` while not completed.           |
 | blockReason | Reason the task is currently blocked. Stays `null` while not blocked.                  |
 
@@ -130,9 +163,9 @@ flowchart LR
     C -->|contains| C2["ResolvedTask"]
 ```
 
-For example, a stored task **T1** can contain references to tasks **T2** and **T3**. Task **T2** can contain a reference to task **T4**, while **T3** and **T4** can have no subtasks. The task records remain separate, and the parent task stores only references to its child tasks.
+For example, a stored task **t1** can contain references to tasks **t2** and **t3**. Task **t2** can contain a reference to task **t4**, while **t3** and **t4** can have no subtasks. The task records remain separate, and the parent task stores only references to its child tasks.
 
-When the references are resolved, **T1** can be represented as a `ResolvedTask` containing the resolved **T2** and **T3** tasks. The resolved **T2** contains the resolved **T4** task, producing a complete hierarchy such as **T1 – Implement authentication**, with child **T2 – OAuth integration**, which contains **T4 – Implement callback**, and child **T3 – Session handling**.
+When the references are resolved, **t1** can be represented as a `ResolvedTask` containing the resolved **t2** and **t3** tasks. The resolved **t2** contains the resolved **t4** task, producing a complete hierarchy such as **t1 – Implement authentication**, with child **t2 – OAuth integration**, which contains **t4 – Implement callback**, and child **t3 – Session handling**.
 
 This separation gives CTX two useful properties:
 

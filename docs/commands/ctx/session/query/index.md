@@ -13,16 +13,13 @@ Search sessions using filters and sorting.
 
 | options | shorthand | required | description |
 | --- | --- | --- | --- |
-| --field | -f | | Field used for filtering. Available fields: id, status, createdAt, endedAt, notes. Defaults to `status`. |
+| --field | -f | | Field used for filtering. Available fields: id, status, startedAt, endedAt, createdAt, lastModifiedAt, notes. Defaults to `status`. |
 | --expression | -x | yes | Filter expression. |
 | --sort-by | | | Field used for sorting. Defaults to `createdAt`. |
-| --sort | | | Sort direction (`ASC` or `DESC`). |
+| --sort | | | Sort direction (`ASC` or `DESC`, case-insensitive). |
 | --page | | | Page number. |
 | --size | | | Page size. |
-| --short, --oneline | -s | | Show compact output. |
-| --verbose | -v | | Show detailed output. |
-| --json | | | Show output in JSON format. |
-| --pretty-json | | | Show formatted JSON output. |
+| --output | -o | | Output format: `default`, `verbose`, `short`, `json`, or `pretty-json` (case-insensitive). Defaults to `default`. |
 | --help | -h | | Show this help message and exit. |
 | --version | -V | | Print version information and exit. |
 
@@ -36,25 +33,25 @@ The search can be performed against a specific session field and can be further 
 
 Use `ctx session query` when you need to find sessions across the project's session history rather than view only the active or most recent session.
 
-It is useful when you know something about the session you are looking for, such as its identifier, status, notes, or when it was created or ended.
+It is useful when you know something about the session you are looking for, such as its identifier, status, notes, or when it started, ended, was created, or was last modified.
 
 ## How it works
 
 The command filters sessions using a field and an expression.
 
-The available fields are `id`, `status`, `createdAt`, `endedAt`, and `notes`. When no field is specified, `status` is used.
+The available fields are `id`, `status`, `startedAt`, `endedAt`, `createdAt`, `lastModifiedAt`, and `notes`. When no field is specified, `status` is used.
 
 Results are sorted by `createdAt` by default. You can choose another field and sort direction when needed.
 
 Results are returned as pages. The page number and page size can be controlled with `--page` and `--size`.
 
-The result can be presented using different views:
+The result can be presented with `--output` (`-o`):
 
-- The default output provides a normal human-readable query result.
-- `--short` or `--oneline` shows a compact result.
-- `--verbose` shows detailed session information.
-- `--json` returns the query result as JSON.
-- `--pretty-json` returns the JSON result with formatting.
+- `default` provides a normal human-readable query result.
+- `verbose` shows detailed session information.
+- `short` shows a compact, single-line result.
+- `json` returns the query result as compact JSON.
+- `pretty-json` returns the JSON result with formatting.
 
 The query does not modify any session data.
 
@@ -75,10 +72,10 @@ Searches for sessions whose status is `ACTIVE`.
 ### Find a specific session
 
 ```bash
-ctx session query -f id -x equals:S4
+ctx session query -f id -x equals:s4
 ```
 
-Searches for the session with identifier `S4`.
+Searches for the session with identifier `s4`.
 
 ### Find sessions by notes
 
@@ -99,7 +96,7 @@ Returns completed sessions with the most recently ended sessions first.
 ### View query results as formatted JSON
 
 ```bash
-ctx session query -f status -x equals:COMPLETED --pretty-json
+ctx session query -f status -x equals:COMPLETED --output=pretty-json
 ```
 
 Displays the matching sessions as formatted JSON.
